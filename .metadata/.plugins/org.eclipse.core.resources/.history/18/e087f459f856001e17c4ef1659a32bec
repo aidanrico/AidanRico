@@ -1,0 +1,15 @@
+package unit1;
+
+public class PrintingClass {
+
+	public static void main(String[] args) {
+		// this is a sentence comment
+		
+		/*
+		 * this is a paragraph comment
+		 */
+		
+		System.out.print("test print string");
+	}
+
+}
