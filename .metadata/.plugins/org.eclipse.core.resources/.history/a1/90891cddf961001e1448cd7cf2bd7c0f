@@ -1,0 +1,44 @@
+package unit2;
+
+import java.awt.Container;
+import javax.swing.JFrame; // API import (JFrame)
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+
+public class Welcome extends JFrame 
+{
+	private Container contentPane;
+	private JPanel pictureJPanel;
+	private JLabel pictureJLabel;
+	private JLabel textJLabel;
+	
+	
+	// constructor - no args (default constructor)
+	public Welcome()
+	{
+		this.createUserInterface();
+	}
+	
+	private void createUserInterface()
+	{
+		
+	}
+	
+	private void setUpContentPane()
+	{
+		
+	}
+	
+	private void setUpWindow() // setupwindow has to be last
+	{
+		
+	}
+	
+	
+	public static void main(String[] args)
+	{
+		Welcome app = new Welcome(); // runs the welcome block (starts the app)
+		app.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // stop the app
+	}
+	
+}

@@ -1,0 +1,56 @@
+package unit2;
+
+import java.awt.Color;
+import java.awt.Container;
+import javax.swing.JFrame; // API import (JFrame)
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+
+public class Welcome extends JFrame 
+{
+	private Container contentPane;
+	private JPanel pictureJPanel;
+	private JLabel pictureJLabel;
+	private JLabel textJLabel;
+	
+	
+	// constructor - no args (default constructor)
+	public Welcome()
+	{
+		this.createUserInterface();
+	}
+	
+	private void createUserInterface()
+	{
+		this.setUpContentPane();
+		
+		
+		
+		
+		this.setUpWindow();
+	}
+	
+	private void setUpContentPane()
+	{
+		contentPane = this.getContentPane();
+		contentPane.setLayout(null);
+		contentPane.setBackground(new Color(0, 188, 255));
+	}
+	
+	private void setUpWindow() // setupwindow has to be last
+	{	
+		this.setTitle("Welcome");
+		this.setBounds(0, 0, 1080, 1080); // x, y, width, height
+		this.setResizable(true);
+		this.setVisible(true);
+		
+	}
+	
+	
+	public static void main(String[] args)
+	{
+		Welcome app = new Welcome(); // runs the welcome block (starts the app)
+		app.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // stop the app
+	}
+	
+}
