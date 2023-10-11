@@ -1,8 +1,10 @@
 package unit2;
 
 import java.awt.Color;
+
 import java.awt.Container;
 import java.awt.Font;
+import javax.swing.ImageIcon;
 
 import javax.swing.JFrame; // API import (JFrame)
 import javax.swing.JLabel;
@@ -10,6 +12,7 @@ import javax.swing.JPanel;
 
 public class Welcome extends JFrame 
 {
+	
 	private Container contentPane;
 	private JPanel pictureJPanel;
 	private JLabel pictureJLabel;
@@ -26,11 +29,11 @@ public class Welcome extends JFrame
 	{
 		this.setUpContentPane();
 		this.setUpWindow();
-		this.pictureJPanel = this.setUpJPanel(pictureJPanel, "", 10, 10, 480, 480);
-		this.textJLabel = this.setUpJLabel(textJLabel, "Welcome to Java", 100, 100, 100, 50);
-		this.textJLabel.setFont(new Font("Arial Black", Font.BOLD, 30));
-		this.pictureJLabel = this.setUpJLabel(pictureJLabel, "", 0, 0, 100, 100);
-		this.pictureJLabel.setIcon(new ImageIcon("/src/unit2/jais.jpg"));
+		this.pictureJPanel = this.setUpJPanel(pictureJPanel, "", 10, 10, 1500, 1900);
+		this.textJLabel = this.setUpJLabel(textJLabel, "Welcome to Java", 100, 100, 200, 50);
+		this.textJLabel.setFont(new Font("Arial Black", Font.BOLD, 17));
+		this.pictureJLabel = this.setUpJLabel(pictureJLabel, "", 50, 0, 1000, 500);
+		this.pictureJLabel.setIcon(new ImageIcon("src/unit2/images/java.jpg"));
 	}
 	
 	private void setUpContentPane()

@@ -1,0 +1,101 @@
+package unit2;
+
+import java.awt.Color;
+import java.awt.Container;
+import java.awt.Font;
+import javax.swing.ImageIcon;
+import javax.swing.JFrame; //API
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+
+public class Welcome extends JFrame 
+{
+
+	private Container contentPane;
+	private JPanel welcomePanel, welcomePanel2;
+	private JLabel textLabel, pictureLabel, pictureLabel2;
+	
+	
+	//constructor
+	public Welcome()
+	{
+		this.createUserInterface();
+	}
+	
+	
+	//methods
+	private void setUpContentPane()
+	{
+		this.contentPane = this.getContentPane();
+		this.contentPane.setLayout(null);
+		this.contentPane.setBackground(new Color(255,255,255));
+		
+	}
+	
+	
+	private JPanel setUpPanel(JPanel panel, int x, int y, int width, int height)
+	{
+		panel = new JPanel();
+		panel.setLayout(null);
+		panel.setBounds(x, y, width, height);
+		panel.setBackground(new Color(255, 255, 255));
+		this.contentPane.add(panel);
+		return panel;
+	}
+	
+
+	
+	private JLabel setUpLabel(JLabel label, String text, int x, int y, int width, int height)
+	{
+		label = new JLabel();
+		label.setText(text);
+		label.setBounds(x, y, width, height);
+		this.welcomePanel.add(label);
+		return label;
+		
+	}
+	
+	
+	
+	private void setUpWindow()
+	{
+		this.setTitle("Welcome");
+		this.setBounds(0, 0, 800, 600);
+		this.setVisible(true);
+		this.setResizable(false);
+		
+	}
+	
+	
+	private void createUserInterface()
+	{
+		this.setUpContentPane();
+		
+		this.welcomePanel = this.setUpPanel(welcomePanel, 10, 10, 500, 500);
+		this.textLabel = this.setUpLabel(this.textLabel, "Welcome", 0, 0, 150, 30);
+		this.textLabel.setFont(new Font("Helvetica", Font.BOLD, 17));
+		this.textLabel.setForeground(new Color(70, 180, 99));
+		this.welcomePanel2 = this.setUpPanel(welcomePanel2, 400, 10, 300, 100);
+		
+		this.pictureLabel = this.setUpLabel(pictureLabel, "", 0, 0, 450, 400);
+		this.pictureLabel.setIcon(new ImageIcon("src/unit2/images/ball.jpeg"));
+		
+		this.pictureLabel2 = this.setUpLabel(pictureLabel2, "", 100, 100, 100, 100);
+		this.pictureLabel2.setIcon(new ImageIcon("src/unit2/images/java.jpg"));
+		this.welcomePanel2.add(pictureLabel2);
+		
+		
+		this.setUpWindow();
+		
+		
+	}
+	
+	
+	public static void main(String[] args) 
+	{
+		Welcome app = new Welcome(); //start
+		app.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);//stop
+
+	}
+
+}
