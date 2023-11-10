@@ -1,0 +1,89 @@
+package unit3;
+
+import java.awt.Container;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JTextField;
+
+public class Inventory extends JFrame 
+{
+	
+	private Container contentPane;
+	private JLabel cartonsJLabel, itemsJLabel, totalJLabel;
+	private JTextField cartonsJTextField, itemsJTextField, totalJTextField;
+	private JButton calculateJButton;
+	
+	
+	// constructor
+	public Inventory()
+	{
+		this.createUserInterface();
+	}
+	
+	private void createUserInterface()
+	{
+		this.setUpContentPane();
+		
+		cartonsJLabel = this.setUpJLabel(cartonsJLabel, "Cartons per shipment:", 10, 10, 200, 40);
+		itemsJLabel = this.setUpJLabel(itemsJLabel, "Items per carton:", 10, 60, 200, 40);
+		totalJLabel = this.setUpJLabel(totalJLabel, "Total:", 350, 10, 100, 40);
+		
+		cartonsJTextField = this.setUpJTextField(cartonsJTextField, "0", 160, 10, 50, 40);
+		itemsJTextField = this.setUpJTextField(itemsJTextField, "0", 160, 60, 50, 40);
+		totalJTextField = this.setUpJTextField(totalJTextField, "", 390, 10, 50, 40);
+		
+		calculateJButton = this.setUpJButton(calculateJButton, "Calculate Total", 350, 60, 170, 40);
+		
+		this.setUpWindow();
+	}
+	
+	private void setUpContentPane()
+	{
+		contentPane = this.getContentPane();
+		contentPane.setLayout(null);
+	}
+	
+	private JLabel setUpJLabel(JLabel label, String text, int x, int y, int width, int height)
+	{
+		label = new JLabel(text);
+		label.setBounds(x, y, width, height);
+		contentPane.add(label);
+		
+		return label;
+	}
+	
+	private JTextField setUpJTextField(JTextField field, String text, int x, int y, int width, int height)
+	{
+		field = new JTextField(text);
+		field.setBounds(x, y, width, height);
+		contentPane.add(field);
+		
+		return field;
+	}
+	
+	private JButton setUpJButton(JButton button, String text, int x, int y, int width, int height)
+	{
+		button = new JButton(text);
+		button.setBounds(x, y, width, height);
+		contentPane.add(button);
+		
+		return button;
+	}
+	
+	private void setUpWindow()
+	{
+		setVisible(true);
+		setResizable(false);
+		setTitle("Inventory");
+		setBounds(100, 100, 600, 150);
+	}
+	
+	public static void main(String args[])
+	{
+		Inventory app = new Inventory(); //start of app
+		app.setDefaultCloseOperation(EXIT_ON_CLOSE); //closing - shut down
+	}
+	
+}

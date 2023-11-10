@@ -1,0 +1,51 @@
+package unit3;
+
+import java.awt.Container;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JTextField;
+
+public class Inventory extends JFrame 
+{
+	
+	private Container contentPane;
+	private JLabel cartonsJLabel, itemsJLabel, totalJLabel;
+	private JTextField cartonJTextField, itemsJTextField, totalJTextField;
+	private JButton calculateJButton;
+	
+	
+	// constructor
+	public Inventory()
+	{
+		
+	}
+	
+	private void createUserInterface()
+	{
+		
+	}
+	
+	private void setUpContentPage()
+	{
+		
+	}
+	
+	private JLabel setUpJLabel(JLabel label, String text, int x, int y, int width, int height)
+	{
+		
+	}
+	
+	private void setUpWindow()
+	{
+		
+	}
+	
+	public static void main(String args[])
+	{
+		Inventory app = new Inventory(); //start of app
+		app.setDefaultCloseOperation(EXIT_ON_CLOSE); //closing - shut down
+	}
+	
+}
