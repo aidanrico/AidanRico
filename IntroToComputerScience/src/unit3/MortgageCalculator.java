@@ -2,6 +2,7 @@ package unit3;
 
 import java.awt.Color;
 import java.awt.Container;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.FocusAdapter;
@@ -95,12 +96,17 @@ public class MortgageCalculator extends JFrame {
     private void setUpContentPane() {
         contentPane = getContentPane();
         contentPane.setLayout(null);
-        contentPane.setBackground(Color.WHITE);
+        contentPane.setBackground(Color.BLACK);
     }
 
     private JLabel setUpLabel(JLabel label, String text, int x, int y, int width, int height) {
         label = new JLabel(text);
         label.setBounds(x, y, width, height);
+        label.setForeground(Color.LIGHT_GRAY);
+        label.setBackground(Color.black);
+        label.setOpaque(false);
+        label.setFont(new Font("Baskerville", Font.BOLD, 12));
+        
         contentPane.add(label);
         return label;
     }
@@ -110,6 +116,7 @@ public class MortgageCalculator extends JFrame {
     	field = new JTextField(text);
         field.setBounds(x, y, width, height);
         field.setHorizontalAlignment(JTextField.RIGHT);
+        field.setFont(new Font("Baskerville", Font.PLAIN, 12));
         contentPane.add(field);
         
         return field;
@@ -118,6 +125,8 @@ public class MortgageCalculator extends JFrame {
     private JButton setUpButton(JButton button, String text, int x, int y, int width, int height) {
         button = new JButton(text);
         button.setBounds(x, y, width, height);
+        button.setFont(new Font("Baskerville", Font.BOLD, 12));
+        
         contentPane.add(button);
         return button;
     }
