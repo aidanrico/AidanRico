@@ -128,6 +128,20 @@ public class UnitThree {
 					a += b++;
 					b -= ++a;
 					System.out.println(a + " " + b);
+					
+		//---
+					
+		//Strings - 3.5
+				//All About Strings
+			
+				//Strings are immutable (unchangeable)
+				//Strings are immutable sequences of characters
+				
+				//Create a String
+				String classDescription = "Geometry is a good class"; //literal
+				String classDescription2 = new String("Geometry is a good class");//constructor
+				
+				
 	}
 
 }
