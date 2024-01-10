@@ -51,38 +51,38 @@ public class MortgageCalculator extends JFrame {
      *
      * 4. Complete the main method.
      */
-	
+
     // contentPane
     private Container contentPane;
-    
+
     // JLabel and JTextField for home value
     private JLabel homeValueJLabel;
     private JTextField homeValueJTextField;
-    
+
     // JLabel and JTextField for loan amount
     private JLabel loanAmountJLabel;
     private JTextField loanAmountJTextField;
-    
+
     // JLabel and JTextField for mortgage term in years
     private JLabel termJLabel;
     private JTextField termJTextField;
-    
+
     // JLabel and JTextField for yearly homeowner's insurance
     private JLabel insuranceJLabel;
     private JTextField insuranceJTextField;
-    
+
     // JLabel and JTextField for yearly property taxes
     private JLabel propertyTaxesJLabel;
     private JTextField propertyTaxesJTextField;
-    
+
     // JLabel and JTextField for interest rate percentage
     private JLabel interestJLabel;
     private JTextField interestJTextField;
-    
+
     // JLabel and JTextField for monthly payment amount
     private JLabel monthlyPaymentJLabel;
     private JTextField monthlyPaymentJTextField;
-    
+
     // JButtons to calculate monthly payment and clear all JTextFields
     private JButton calculateJButton;
     private JButton clearJButton;
@@ -106,19 +106,19 @@ public class MortgageCalculator extends JFrame {
         label.setBackground(Color.black);
         label.setOpaque(false);
         label.setFont(new Font("Baskerville", Font.BOLD, 12));
-        
+
         contentPane.add(label);
         return label;
     }
 
     private JTextField setUpTextField(JTextField field, String text, int x, int y, int width, int height) {
-    	
-    	field = new JTextField(text);
+
+        field = new JTextField(text);
         field.setBounds(x, y, width, height);
         field.setHorizontalAlignment(JTextField.RIGHT);
         field.setFont(new Font("Baskerville", Font.PLAIN, 12));
         contentPane.add(field);
-        
+
         return field;
     }
 
@@ -126,7 +126,7 @@ public class MortgageCalculator extends JFrame {
         button = new JButton(text);
         button.setBounds(x, y, width, height);
         button.setFont(new Font("Baskerville", Font.BOLD, 12));
-        
+
         contentPane.add(button);
         return button;
     }
@@ -142,64 +142,64 @@ public class MortgageCalculator extends JFrame {
     public void createUserInterface() {
         // get content pane and set its layout
         this.setUpContentPane();
-        
+
         // set up homeValueJLabel - text:-"Home value:" bounds:- 10, 16, 100, 21
         homeValueJLabel = this.setUpLabel(homeValueJLabel, "Home value:", 10, 16, 100, 21);
-        
+
         // set up homeValueJTextField - text:- "125000" bounds:- 212, 16, 100, 21
         homeValueJTextField = this.setUpTextField(homeValueJTextField, "125000", 212, 16, 100, 21);
-        
+
         // set up loanAmountJLabel - text:- "Loan Amount:" bounds choose appropriate
         // bounds
         loanAmountJLabel = this.setUpLabel(loanAmountJLabel, "Loan Amount:", 10, 56, 100, 21);
-        
+
         // set up loanAmountJTextField - text:- "100000" bounds 212, 16, 100, 21
         loanAmountJTextField = this.setUpTextField(loanAmountJTextField, "100000", 212, 56, 100, 21);
-        
+
         // set up termJLabel - text:- "Term (years):" bounds 10, 96, 100, 21
         termJLabel = this.setUpLabel(termJLabel, "Term (years):", 10, 96, 100, 21);
-        
+
         // set up termJTextField - text:- "20" bounds 212, 96, 100, 21
         termJTextField = this.setUpTextField(termJTextField, "20", 212, 96, 100, 21);
-        
+
         // set up insuranceJLabel - text "Homeowner's insurance (yearly):" bounds 10,
         // 136, 196, 21
         insuranceJLabel = this.setUpLabel(insuranceJLabel, "Homeowner's insurance (yearly):", 10, 136, 196, 21);
-        
+
         // set up insuranceJTextField- text:- "500" bounds 212, 136, 100, 21
         insuranceJTextField = this.setUpTextField(insuranceJTextField, "500", 212, 136, 100, 21);
-        
+
         // set up propertyTaxesJLabel - text:- "Property taxes (yearly):" bounds 10,
         // 176, 148, 21
         propertyTaxesJLabel = this.setUpLabel(propertyTaxesJLabel, "Property taxes (yearly):", 10, 176, 148, 21);
-        
+
         // set up propertyTaxesJTextField - text "2100" bounds 212, 176, 100, 21
         propertyTaxesJTextField = this.setUpTextField(propertyTaxesJTextField, "2100", 212, 176, 100, 21);
-        
+
         // set up interestJLabel - text "Interest rate (percent):" bounds 10, 216, 140,
         // 21
         interestJLabel = this.setUpLabel(interestJLabel, "Intrest rate (percent):", 10, 216, 140, 21);
-        
+
         // set up interestJTextField - text:- "3.5" bounds 212, 216, 100, 21
         interestJTextField = this.setUpTextField(interestJTextField, "3.5", 212, 216, 100, 21);
-        
+
         // set up monthlyPaymentJLabel - text:- "Monthly payment:" bounds 10, 256, 120,
         // 21
         monthlyPaymentJLabel = this.setUpLabel(monthlyPaymentJLabel, "Monthly payment:", 10, 256, 120, 21);
-        
+
         // set up monthlyPaymentJTextField - bounds 212, 256, 100, 21
         monthlyPaymentJTextField = this.setUpTextField(monthlyPaymentJTextField, "", 212, 256, 100, 21);
         monthlyPaymentJTextField.setBorder(new BevelBorder(1));
         monthlyPaymentJTextField.setEditable(false);
-        
+
         // set up calculateJButton - text:- "Calculate" bounds 133, 296, 90, 23
         calculateJButton = this.setUpButton(calculateJButton, "Calculate", 133, 296, 90, 23);
         calculateJButton.addActionListener(this.createCalculateActionListener());
-        
+
         // set up clearJButton - text:- "Clear" bounds 237, 296, 75, 23
         clearJButton = this.setUpButton(clearJButton, "Clear", 237, 296, 75, 23);
         clearJButton.addActionListener(this.createClearActionListener());
-        
+
         // set properties of application's window
         this.setUpWindow();
     }

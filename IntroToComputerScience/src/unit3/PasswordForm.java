@@ -14,36 +14,36 @@ import javax.swing.JTextField;
 public class PasswordForm extends JFrame {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	// NOTE: The bounds are written as comments next to each GUI component
-	
+
 	// contentPane
 	private Container contentPane;
-	
+
 	// JLabel and JTextField for user name
 	private JLabel userNameJLabel; // bounds 16, 16, 110, 21
 	private JTextField userNameJTextField; // bounds 172, 16, 140, 21
-	
+
 	// JLabel and JTextField for password
 	private JLabel passwordJLabel; // bounds 16, 48, 140, 21
 	private JPasswordField passwordJPasswordField; // bounds 172, 48, 140, 21
-	
+
 	// JLabel and JTextField for reentering password
 	private JLabel reenterPasswordJLabel; // bounds 16, 80, 160, 21
 	private JPasswordField reenterPasswordJPasswordField; // bounds 172, 80, 140, 21
-	
+
 	// JButton for logging in to the Message Application
 	private JButton logInJButton; // bounds 240, 120, 72, 24
-	
+
 	// JLabel and JTextArea for messages
 	private JLabel messageJLabel; // bounds 16, 136, 180, 21
 	private JTextArea messageJTextArea; // bounds 16, 160, 290, 40
-	
+
 	// JButtons to save a message, log out and clear all input
 	private JButton saveJButton; // bounds 58, 248, 72, 24
 	private JButton logOutJButton; // bounds 146, 248, 78, 24
 	private JButton clearJButton; // bounds 240, 248, 72, 24
-	
+
 	// no-argument constructor
 
 	public PasswordForm() {
@@ -137,29 +137,29 @@ public class PasswordForm extends JFrame {
 		this.setUpContentPane();
 		userNameJLabel = this.setUpLabel(userNameJLabel, "Enter your name:", 16, 16, 110, 21);
 		userNameJTextField = this.setUpTextField(userNameJTextField, "", 172, 16, 140, 21);
-		
+
 		passwordJLabel = this.setUpLabel(passwordJLabel, "Enter your password:", 16, 48, 140, 21);
 		passwordJPasswordField = this.setUpPasswordField(passwordJPasswordField, "", 172, 48, 140, 21);
-		
+
 		reenterPasswordJLabel = this.setUpLabel(reenterPasswordJLabel, "Re-enter your password:", 16, 30, 160, 121);
 		reenterPasswordJPasswordField = this.setUpPasswordField(reenterPasswordJPasswordField, "", 172, 80, 140, 21);
-		
+
 		logInJButton = this.setUpButton(logInJButton, "Log In", 240, 120, 72, 24);
 		logInJButton.addActionListener(createLoginActionListener());
-		
+
 		messageJLabel = this.setUpLabel(messageJLabel, "Action Preformed:", 16, 136, 180, 21);
 		messageJTextArea = this.setUpJTextArea(messageJTextArea, "", 16, 160, 290, 70);
 		messageJTextArea.setEditable(false);
-		
+
 		saveJButton = this.setUpButton(saveJButton, "Save", 58, 248, 72, 24);
 		saveJButton.addActionListener(createSaveActionListener());
-		
+
 		logOutJButton = this.setUpButton(logOutJButton, "Log Out", 146, 248, 85, 24);
 		logOutJButton.addActionListener(createLogoutActionListener());
-		
+
 		clearJButton = this.setUpButton(clearJButton, "Clear", 240, 248, 72, 24);
 		clearJButton.addActionListener(createClearActionListener());
-		
+
 		this.setUpWindow();
 	}
 
@@ -218,7 +218,7 @@ public class PasswordForm extends JFrame {
 		userNameJTextField.setText("");
 		passwordJPasswordField.setText("");
 		reenterPasswordJPasswordField.setText("");
-		
+
 		messageJTextArea.selectAll();
 		messageJTextArea.replaceSelection("");
 	}
