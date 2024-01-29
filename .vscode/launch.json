@@ -1,0 +1,98 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "PrintingClass",
+            "request": "launch",
+            "mainClass": "unit1.PrintingClass",
+            "projectName": "IntroToComputerScience"
+        },
+        {
+            "type": "java",
+            "name": "Poster",
+            "request": "launch",
+            "mainClass": "unit2.Poster",
+            "projectName": "IntroToComputerScience"
+        },
+        {
+            "type": "java",
+            "name": "Welcome",
+            "request": "launch",
+            "mainClass": "unit2.Welcome",
+            "projectName": "IntroToComputerScience"
+        },
+        {
+            "type": "java",
+            "name": "Inventory",
+            "request": "launch",
+            "mainClass": "unit3.Inventory",
+            "projectName": "IntroToComputerScience"
+        },
+        {
+            "type": "java",
+            "name": "MortgageCalculator",
+            "request": "launch",
+            "mainClass": "unit3.MortgageCalculator",
+            "projectName": "IntroToComputerScience"
+        },
+        {
+            "type": "java",
+            "name": "PasswordForm",
+            "request": "launch",
+            "mainClass": "unit3.PasswordForm",
+            "projectName": "IntroToComputerScience"
+        },
+        {
+            "type": "java",
+            "name": "UnitThree",
+            "request": "launch",
+            "mainClass": "unit3.UnitThree",
+            "projectName": "IntroToComputerScience"
+        },
+        {
+            "type": "java",
+            "name": "CurrencyConverter",
+            "request": "launch",
+            "mainClass": "unit4.CurrencyConverter",
+            "projectName": "IntroToComputerScience"
+        },
+        {
+            "type": "java",
+            "name": "Encryption",
+            "request": "launch",
+            "mainClass": "unit4.Encryption",
+            "projectName": "IntroToComputerScience"
+        },
+        {
+            "type": "java",
+            "name": "UnitFour",
+            "request": "launch",
+            "mainClass": "unit4.UnitFour",
+            "projectName": "IntroToComputerScience"
+        },
+        {
+            "type": "java",
+            "name": "WageCalculator",
+            "request": "launch",
+            "mainClass": "unit4.WageCalculator",
+            "projectName": "IntroToComputerScience"
+        },
+        {
+            "type": "java",
+            "name": "UnitFive",
+            "request": "launch",
+            "mainClass": "unit5.UnitFive",
+            "projectName": "IntroToComputerScience"
+        }
+    ]
+}

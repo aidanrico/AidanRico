@@ -1,0 +1,210 @@
+package unit4;
+
+import java.awt.Color;
+import java.awt.Container;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.text.DecimalFormat;
+
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+
+import org.json.JSONObject;
+
+public class CurrencyConverterModified extends JFrame {
+	private static final long serialVersionUID = 3919884914959388214L;
+
+	private Container contentPane;
+	DecimalFormat dollars = new DecimalFormat("$0.00");
+
+	private JLabel dollarsJLabel, typeJLabel, convertedAmountJLabel;
+	private JTextField dollarsJTextField, convertedAmountJTextField;
+	private JButton convertJButton;
+	
+	
+	String[] currencyCodes = {
+		    "AED", "AFN", "ALL", "AMD", "ANG", "AOA", "ARS", "AUD", "AWG", "AZN",
+		    "BAM", "BBD", "BDT", "BGN", "BHD", "BIF", "BMD", "BND", "BOB", "BRL",
+		    "BSD", "BTN", "BWP", "BYR", "BZD", "CAD", "CDF", "CHF", "CLP", "CNY",
+		    "COP", "CRC", "CUC", "CVE", "CZK", "DJF", "DKK", "DOP", "DZD", "EEK",
+		    "EGP", "ERN", "ETB", "EUR", "FJD", "FKP", "GBP", "GEL", "GHS", "GIP",
+		    "GMD", "GNF", "GQE", "GTQ", "GYD", "HKD", "HNL", "HRK", "HTG", "HUF",
+		    "IDR", "ILS", "INR", "IQD", "IRR", "ISK", "JMD", "JOD", "JPY", "KES",
+		    "KGS", "KHR", "KMF", "KPW", "KRW", "KWD", "KYD", "KZT", "LAK", "LBP",
+		    "LKR", "LRD", "LSL", "LTL", "LVL", "LYD", "MAD", "MDL", "MGA", "MKD",
+		    "MMK", "MNT", "MOP", "MRO", "MUR", "MVR", "MWK", "MXN", "MYR", "MZM",
+		    "NAD", "NGN", "NIO", "NOK", "NPR", "NZD", "OMR", "PAB", "PEN", "PGK",
+		    "PHP", "PKR", "PLN", "PYG", "QAR", "RON", "RSD", "RUB", "SAR", "SBD",
+		    "SCR", "SDG", "SEK", "SGD", "SHP", "SLL", "SOS", "SRD", "SYP", "SZL",
+		    "THB", "TJS", "TMT", "TND", "TRY", "TTD", "TWD", "TZS", "UAH", "UGX",
+		    "USD", "UYU", "UZS", "VEB", "VND", "VUV", "WST", "XAF", "XCD", "XDR",
+		    "XOF", "XPF", "YER", "ZAR", "ZMK", "ZWR"
+	};
+	JComboBox<String> currencyDropdown = new JComboBox<>(currencyCodes);
+
+
+	// Constructor
+	public CurrencyConverterModified() {
+		createUserInterface();
+	}
+
+	private void setUpContentPane() {
+		contentPane = getContentPane();
+		contentPane.setLayout(null);
+		contentPane.setBackground(Color.GRAY);
+	}
+
+	private JLabel setUpLabel(JLabel label, String text, int x, int y, int width, int height) {
+		label = new JLabel(text);
+		label.setBounds(x, y, width, height);
+		contentPane.add(label);
+		return label;
+	}
+
+	private JTextField setUpTextField(JTextField field, String text, int x, int y, int width, int height) {
+		field = new JTextField(text);
+		field.setBounds(x, y, width, height);
+		field.setHorizontalAlignment(JTextField.CENTER);
+		contentPane.add(field);
+		return field;
+	}
+
+	private JButton setUpButton(JButton button, String text, int x, int y, int width, int height) {
+		button = new JButton(text);
+		button.setBounds(x, y, width, height);
+		contentPane.add(button);
+		return button;
+	}
+
+	private void setUpWindow() {
+		this.setTitle("Currency Converter");
+		this.setBounds(400, 400, 340, 300);
+		this.setVisible(true);
+		this.setResizable(false);
+	}
+	
+	  private KeyListener createCurrencyKeyListener() {
+		    KeyAdapter listener = new KeyAdapter() {
+		      public void keyPressed(KeyEvent event) {
+		        currencyKeyListenerActionPerformed(event);
+		      }
+		    };
+		    return listener;
+		  }
+
+		  private void currencyKeyListenerActionPerformed(KeyEvent event) {
+		    convertedAmountJTextField.setText("");
+		  }
+
+	private ActionListener createConvertActionListener() {
+		ActionListener listener = new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				convertJButtonActionPerformed(event);
+			}
+		};
+		return listener;
+	}
+
+	private void convertJButtonActionPerformed(ActionEvent event) {
+		try {
+			String dollarsString = dollarsJTextField.getText();
+			String currencyType = (String) currencyDropdown.getSelectedItem().toString().toUpperCase();
+			
+			
+			URL rateFetchURL = new URL("https://openexchangerates.org/api/latest.json?app_id=2316aa88d447454fb47cccb3427dbc47&base=USD&symbols=" + currencyType + "&prettyprint=false&show_alternative=false");
+			HttpURLConnection connection = (HttpURLConnection) rateFetchURL.openConnection();
+			connection.setRequestMethod("GET"); // Or "POST", "PUT", etc.
+			connection.setRequestProperty("accept", "application/json");
+			BufferedReader in = new BufferedReader(new InputStreamReader(connection.getInputStream()));
+			String inputLine;
+			StringBuffer content = new StringBuffer();
+			while ((inputLine = in.readLine()) != null) {
+			    content.append(inputLine);
+			}
+			in.close();
+			
+			System.out.println(content);
+			
+			String jsonString = content.toString();
+			JSONObject jsonObject = new JSONObject(jsonString);
+			JSONObject value = (JSONObject) jsonObject.get("rates");
+			
+			double conversionRate = value.getDouble(currencyType.toString().toUpperCase());
+		
+			System.out.println(value);
+			System.out.println(conversionRate);
+
+
+			connection.disconnect();
+						
+
+			double amount = Double.parseDouble(dollarsString);
+			if (currencyType.equalsIgnoreCase("EUR")) {
+				convertedAmountJTextField.setText(dollars.format(amount * 0.91));
+
+			} else if (currencyType.equalsIgnoreCase("CAD")) {
+				convertedAmountJTextField.setText(dollars.format(amount * 1.34));
+
+			} else if (currencyType.equalsIgnoreCase("AUD")) {
+				convertedAmountJTextField.setText(dollars.format(amount * 1.49));
+
+			} else if (currencyType.equalsIgnoreCase("GBP")) {
+				convertedAmountJTextField.setText(dollars.format(amount * 0.79));
+
+			} else if (currencyType.equalsIgnoreCase("MXN")) {
+				convertedAmountJTextField.setText(dollars.format(amount * 17.09));
+
+			}
+			
+			convertedAmountJTextField.setText(dollars.format(amount * conversionRate));
+			
+		} catch (Exception error) {
+			JOptionPane.showMessageDialog(null, "The conversion failed", "ERROR", JOptionPane.ERROR_MESSAGE);
+			System.out.println(error);
+		}
+	}
+
+	private void createUserInterface() {
+		this.setUpContentPane();
+
+		dollarsJLabel = this.setUpLabel(dollarsJLabel, "US Dollars($) to Convert:", 10, 20, 200, 40);
+		typeJLabel = this.setUpLabel(typeJLabel, "Currency:", 10, 60, 200, 40);
+		convertedAmountJLabel = this.setUpLabel(convertedAmountJLabel, "Converted Amount:", 10, 100, 200, 40);
+		
+		dollarsJTextField = this.setUpTextField(dollarsJTextField, "100", 200, 20, 100, 40);
+		dollarsJTextField.addKeyListener(this.createCurrencyKeyListener());
+		
+			
+		//typeJTextField = this.setUpTextField(typeJTextField, "EUR", 200, 60, 100, 40);
+		//typeJTextField.addKeyListener(this.createCurrencyKeyListener());
+		
+		currencyDropdown.setBounds(200, 60, 100, 40);
+		currencyDropdown.addKeyListener(this.createCurrencyKeyListener());
+		contentPane.add(currencyDropdown);
+		
+		
+		convertedAmountJTextField = this.setUpTextField(convertedAmountJTextField, "$121", 200, 100, 100, 40);
+		convertedAmountJTextField.setEditable(false);
+
+		convertJButton = this.setUpButton(convertJButton, "Convert", 120, 170, 100, 40);
+		convertJButton.addActionListener(this.createConvertActionListener());
+
+		this.setUpWindow();
+	}
+
+	public static void main(String[] args) {
+		CurrencyConverterModified app = new CurrencyConverterModified();
+		app.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+	}
+}

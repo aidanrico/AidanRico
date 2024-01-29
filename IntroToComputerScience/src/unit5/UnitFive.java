@@ -3,49 +3,28 @@ package unit5;
 public class UnitFive {
 
 	public static void main(String[] args) {
-		for (int i = 1; i <= 5; i++) {
-			for (int j = 1; j <= i; j++) {
-				System.out.print("*\t");
-			}
-			System.out.println();
+		
+		// Binary calculation
+		String binary = "11010101";
+		int sum = 0;
+		
+		for (int i = 0; i < binary.length(); i++) {
+			sum += Integer.parseInt("" + binary.charAt(7 - i)) 
+					* ((int)Math.pow(2, i));
 		}
-
-		System.out.println();
-		System.out.println("^ PATTERN 1 ^");
-		System.out.println();
-
-		for (int i = 5; i >= 1; i--) {
-			for (int j = 1; j <= i; j++) {
-				System.out.print("*\t");
-			}
-			System.out.println();
+		
+		System.out.println("Binary Calculation: " + sum); // 128 + 64 + 16 + 4 + 1 = 213
+		
+		
+		
+		// Digit stripping
+		int number = 12345;
+		sum = 0;
+		while (number > 0) {
+			sum += number % 10;
+			number /= 10;
 		}
-
-		System.out.println();
-		System.out.println("^ PATTERN 2 ^");
-		System.out.println();
-
-		int totalLines = 9;
-
-		for (int i = 1; i <= totalLines; i++) {
-			int starsInLine;
-
-			if (i <= 5) {
-				starsInLine = i;
-			} else {
-				starsInLine = totalLines - i + 1;
-			}
-
-			for (int j = 1; j <= starsInLine; j++) {
-				System.out.print("*\t");
-			}
-
-			System.out.println();
-		}
-
-		System.out.println();
-		System.out.println("^ PATTERN 3 ^");
-		System.out.println();
+		System.out.println("Digit stripping: " + sum);
 
 	}
 

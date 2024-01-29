@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;CurrencyConverter.java&apos; to &apos;unit4.CurrencyConverter.java&apos;&#x0A;- Original project: &apos;IntroToComputerScience&apos;&#x0A;- Destination element: &apos;unit4.CurrencyConverter.java&apos;&#x0A;- Original element: &apos;unit4.CurrencyConverter.java&apos;" description="Copy compilation unit" destination="/src&lt;unit4{CurrencyConverter.java" element1="/src&lt;unit4{CurrencyConverter.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1706473140094" units="1" version="1.0"/>
+</session>
