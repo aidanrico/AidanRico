@@ -1,0 +1,37 @@
+package unit5;
+
+import java.awt.Container;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+
+
+public class MortgageCalculator extends JFrame {
+	private static final long serialVersionUID = -5705362804402964476L;
+
+	private Container contentPane;
+	private JLabel loanAmountLabel, interestLabel, periodLabel, monthlyPaymentLabel;
+	private JTextField loanAmountTextField, interestTextField, periodTextField, monthlyPaymentTextField;
+	private JButton calculateButton;
+	private JTextArea textArea;
+	private JScrollPane scroll;
+	
+	public MortgageCalculator() {
+		createUserInterface();
+	}
+	
+	private void createUserInterface() {
+		
+	}
+	
+	
+	
+	public static void main(String[] args) {
+		MortgageCalculator app = new MortgageCalculator();
+		app.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+	}
+}

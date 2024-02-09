@@ -1,0 +1,14 @@
+package unit5;
+
+import javax.swing.JFrame;
+
+
+public class MortgageCalculator extends JFrame {
+
+	public static void main(String[] args) {
+		MortgageCalculator app = new MortgageCalculator();
+		app.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+	}
+
+}
