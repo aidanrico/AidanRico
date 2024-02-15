@@ -225,7 +225,7 @@ public class DentalPayment extends JFrame {
         xRayJCheckBox.setSelected(false);
     }
 
-    /**public static void main(String[] args) {
+    public static void main(String[] args) {
         new DentalPayment();
-    }**/
+    }
 }
