@@ -1,0 +1,221 @@
+package UnitSix;
+
+import java.awt.Container;
+
+
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.text.DecimalFormat;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JFrame; //API
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+import javax.swing.JPanel;
+
+public class DentalPayment extends JFrame{
+private Container contentPane;
+
+private JLabel dentalPaymentFormJLabel;
+
+private JLabel patientNameJLabel;
+private JTextField patientNameJTextField;
+
+private JCheckBox cleaningJCheckBox;
+private JLabel cleaningPriceJLabel;
+
+private JCheckBox cavityFillingJCheckBox;
+private JLabel cavityFillingPriceJLabel;
+
+private JCheckBox xRayJCheckBox;
+private JLabel xRayPriceJLabel;
+
+private JLabel totalJLabel;
+private JTextField totalJTextField;
+
+private JButton calculateJButton;
+
+
+public DentalPayment()
+{
+createUserInterface();
+}
+private void createUserInterface()
+{
+this.setUpContentPane();
+
+dentalPaymentFormJLabel=this.setUpJLabel(dentalPaymentFormJLabel, "Dental Payment Form", 70, 0, 235, 28 );
+patientNameJLabel=this.setUpJLabel(patientNameJLabel, "Patient Name", 19, 65, 91, 21);
+patientNameJTextField=this.setUpJTextField(patientNameJTextField, "", 132, 65, 117, 21);
+patientNameJTextField.addKeyListener(new KeyAdapter() {
+public void keyTyped(KeyEvent e) {
+ clearAllCheckBoxes();
+totalJTextField.setText("");
+}
+});
+cleaningJCheckBox=this.setUpCheckBox(cleaningJCheckBox,"Cleaning", 16, 112, 122, 24);
+cleaningJCheckBox.addActionListener(this.createCalculateActionListener());
+cleaningPriceJLabel=this.setUpJLabel(cleaningPriceJLabel, "$100", 211,112,38,24);
+cavityFillingJCheckBox=this.setUpCheckBox(cavityFillingJCheckBox, "Cavity", 16,159,122,24);
+cavityFillingJCheckBox.addActionListener(this.createCalculateActionListener());
+cavityFillingPriceJLabel=this.setUpJLabel(cavityFillingPriceJLabel,"$300", 211,158,38,24);
+xRayJCheckBox=this.setUpCheckBox(xRayJCheckBox, "Xray", 16,206,122,24);
+xRayJCheckBox.addActionListener(this.createCalculateActionListener());
+xRayPriceJLabel=this.setUpJLabel(xRayPriceJLabel, "$500", 211,206,38,24);
+totalJLabel=this.setUpJLabel(totalJLabel, "Total",144,256,41,21);
+totalJTextField=this.setUpJTextField(totalJTextField, "", 192,256,64, 21);
+totalJTextField.setEditable(false);
+calculateJButton=this.setUpJButton(calculateJButton, "Calculate",155 , 296,94,24 );
+calculateJButton.addActionListener(this.createCalculateActionListener());
+
+this.setUpWindow();
+}
+private void setUpContentPane() {
+   contentPane = getContentPane();
+   contentPane.setLayout(null);
+   contentPane.setBackground(new Color(25, 150, 25));
+ }
+
+   
+   
+    private JLabel setUpJLabel(JLabel label, String text, int x, int y, int width, int height)
+    {
+        label = new JLabel(text); //creates a JLabel object
+        label.setBounds(x, y, width, height);
+        label.setForeground(new Color(0,0,0));
+        label.setFont(new Font("Century Gothic", Font.PLAIN, 12));
+        contentPane.add(label);
+        return label;
+    }
+   
+    private JTextField setUpJTextField(JTextField field, String Text, int x, int y, int width, int height)
+    {
+    field=new JTextField (Text);
+     field.setBounds(x,y,width,height);
+     field.setFont(new Font("Arial Black", Font.PLAIN, 12));
+     field.setHorizontalAlignment(JTextField.CENTER);
+     contentPane.add(field);
+     return field;
+    }
+   
+    private JCheckBox setUpCheckBox(JCheckBox checkbox, String text, int x, int y, int width, int height)
+    {
+    checkbox= new JCheckBox();
+    checkbox.setBounds(x,y,width,height);
+    checkbox.setText(text);
+    contentPane.add(checkbox);
+    return checkbox;
+   
+    }
+   
+    //write the code to set up a button
+    private JButton setUpJButton(JButton button, String text, int x, int y, int width, int height)
+    {
+        button = new JButton(text);
+        //button.setText(text);
+        button.setForeground(new Color(28, 148, 60));
+        button.setFont(new Font("Century Gothic", Font.PLAIN, 12));
+
+        button.setBounds(x, y, width, height);
+        contentPane.add(button);
+        return button;
+       
+    }
+ 
+   
+   
+    //write the code to set up a panel
+    private JPanel setUpJPanel(JPanel panel, int x, int y, int width, int height)
+    {
+        panel = new JPanel();
+        panel.setLayout(null);
+        panel.setBounds(x, y, width, height);
+        panel.setBackground(new Color(98,148,96));
+        contentPane.add(panel);
+        return panel;
+    }
+    private void setUpWindow()
+    {
+        setTitle("Dental Payment");
+        setVisible(true);
+        setBounds(100, 100,272,364);
+        setResizable(false);
+    }
+   
+   
+   
+    private ActionListener createCalculateActionListener()
+    {
+    ActionListener listener = new ActionListener()
+    {
+
+public void actionPerformed(ActionEvent event)
+{
+performCalculateJButtonAction(event);
+
+}
+   
+    };
+return listener;
+   
+    }
+   
+    private void performCalculateJButtonAction(ActionEvent event)
+    {
+   
+    try
+    {
+    String patientName=this.patientNameJTextField.getText();
+   
+    if(!patientName.equals(""))
+    {
+    DecimalFormat dollars=new DecimalFormat("$0.00");
+   
+    double total= 0.0;
+   
+    if(this.cleaningJCheckBox.isSelected())
+    total+=100;
+    if(this.cavityFillingJCheckBox.isSelected())
+    total+=300;
+    if(this.xRayJCheckBox.isSelected())
+    total+=500;
+    this.totalJTextField.setText(dollars.format(total));
+    }
+    else
+    {
+    JOptionPane.showMessageDialog(null,
+                       "Please enter patient name.",
+                       "Error", JOptionPane.ERROR_MESSAGE);
+    					this.clearAllCheckBoxes();
+    }
+    }
+       
+        catch (Exception error)
+        {
+            JOptionPane.showMessageDialog(null,
+                    "Please make sure all fields are entered correctly.",
+                    "Error", JOptionPane.ERROR_MESSAGE);
+            this.clearAllCheckBoxes();
+        }
+    }
+    private void clearAllCheckBoxes()
+    {
+     this.cleaningJCheckBox.setSelected(false);
+          this.cavityFillingJCheckBox.setSelected(false);
+          this.xRayJCheckBox.setSelected(false);
+    }
+
+    public static void main(String[] args) {
+        // Instantiate a DentalPayment object
+        DentalPayment dentalPayment = new DentalPayment();
+        // Set the default close operation
+        dentalPayment.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+
+
+}
