@@ -19,10 +19,12 @@ import javax.swing.JPanel;
 /**
  * DentalPayment class that extends JFrame to create a GUI for calculating dental payments.
  */
+@SuppressWarnings("unused")
 public class DentalPayment extends JFrame {
     private static final long serialVersionUID = -1169874150725753691L;
 
     private Container contentPane;
+
 
     private JLabel dentalPaymentFormJLabel;
 
@@ -33,7 +35,8 @@ public class DentalPayment extends JFrame {
     private JLabel cleaningPriceJLabel;
 
     private JCheckBox cavityFillingJCheckBox;
-    private JLabel cavityFillingPriceJLabel;
+
+	private JLabel cavityFillingPriceJLabel;
 
     private JCheckBox xRayJCheckBox;
     private JLabel xRayPriceJLabel;

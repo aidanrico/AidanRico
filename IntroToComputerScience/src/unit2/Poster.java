@@ -10,7 +10,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 public class Poster extends JFrame {
-    private Container contentPane;
+    private static final long serialVersionUID = -56520852217303143L;
+	private Container contentPane;
     private JPanel posterPanel;
     private JLabel TitleLabel, pictureLabel, pictureLabel2, pictureLabel3, detailsLabel, detailsLabel2;
 

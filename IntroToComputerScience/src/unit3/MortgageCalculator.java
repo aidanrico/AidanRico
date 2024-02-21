@@ -16,6 +16,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import javax.swing.border.BevelBorder;
 
+@SuppressWarnings("unused")
 public class MortgageCalculator extends JFrame {
     // DEMO DAY for MORTGAGE CALCULATOR ONLY
     /*
@@ -52,7 +53,9 @@ public class MortgageCalculator extends JFrame {
      * 4. Complete the main method.
      */
 
-    // contentPane
+    private static final long serialVersionUID = 3324495823226994965L;
+
+	// contentPane
     private Container contentPane;
 
     // JLabel and JTextField for home value

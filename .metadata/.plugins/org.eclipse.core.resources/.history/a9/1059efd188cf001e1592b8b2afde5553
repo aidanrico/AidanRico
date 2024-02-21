@@ -1,0 +1,194 @@
+package unit6;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class FuzzyDice extends JFrame {
+
+    private Container contentPane;
+    private JLabel typeLabel, priceLabel, quantityLabel, totalsLabel;
+    private JLabel redPriceLabel, whiteBlackPriceLabel, blueWhitePriceLabel;
+    private JTextField redQuantityField, whiteBlackQuantityField, blueWhiteQuantityField;
+    private JLabel subtotalLabel, taxLabel, totalLabel, redPriceTotalLabel, whitePriceTotalLabel, blueWhiteTotalLabel;
+    private JButton calculateButton;
+    private JCheckBox redWhiteCheckbox, whiteBlackCheckbox, blueWhiteCheckbox;
+    private JLabel redDicePictureLabel, whiteDicePictureLabel, blueDicePictureLabel;
+
+    public FuzzyDice() {
+        createUserInterface();
+    }
+
+    private void createUserInterface() {
+        setTitle("Fuzzy Dice Order Form");
+        setSize(550, 400);
+        setResizable(false);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        contentPane = getContentPane();
+        contentPane.setLayout(null);
+        contentPane.setBackground(Color.WHITE); // Set background color to white
+
+        createLabels();
+        createPriceLabels();
+        createTextFields();
+        createButtons();
+        createTotalLabels();
+        createCheckboxes();
+        createPictures();
+    }
+
+    private void createLabels() {
+        typeLabel = createLabel("Type", 20, 20, 100, 20);
+        priceLabel = createLabel("Price", 150, 20, 100, 20);
+        quantityLabel = createLabel("Quantity", 280, 20, 100, 20);
+        totalsLabel = createLabel("Totals", 410, 20, 100, 20);
+    }
+
+    private JLabel createLabel(String text, int x, int y, int width, int height) {
+        JLabel label = new JLabel(text);
+        label.setBounds(x, y, width, height);
+        contentPane.add(label);
+        return label;
+    }
+
+    private void createPriceLabels() {
+        redPriceLabel = createLabel("$10.00", 150, 50, 100, 20);
+        whiteBlackPriceLabel = createLabel("$15.00", 150, 80, 100, 20);
+        blueWhitePriceLabel = createLabel("$20.00", 150, 110, 100, 20);
+    }
+
+    private void createTextFields() {
+        redQuantityField = createTextField("0", 280, 50, 100, 20);
+        whiteBlackQuantityField = createTextField("0", 280, 80, 100, 20);
+        blueWhiteQuantityField = createTextField("0", 280, 110, 100, 20);
+
+        redQuantityField.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                redWhiteCheckbox.setSelected(true);
+            }
+        });
+
+        whiteBlackQuantityField.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                whiteBlackCheckbox.setSelected(true);
+            }
+        });
+
+        blueWhiteQuantityField.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                blueWhiteCheckbox.setSelected(true);
+            }
+        });
+    }
+
+    private JTextField createTextField(String text, int x, int y, int width, int height) {
+        JTextField textField = new JTextField(text);
+        textField.setBounds(x, y, width, height);
+        contentPane.add(textField);
+        return textField;
+    }
+
+    private void createButtons() {
+        calculateButton = new JButton("Calculate");
+        calculateButton.setBounds(20, 200, 180, 40);
+        calculateButton.addActionListener(this::calculateButtonActionPerformed);
+        contentPane.add(calculateButton);
+    }
+
+    private void createTotalLabels() {
+        subtotalLabel = createLabel("Subtotal:", 280, 200, 100, 20);
+        taxLabel = createLabel("Tax (7%):", 280, 230, 100, 20);
+        totalLabel = createLabel("Total:", 280, 260, 100, 20);
+        redPriceTotalLabel = createLabel("$0.00", 410, 200, 100, 20);
+        whitePriceTotalLabel = createLabel("$0.00", 410, 230, 100, 20);
+        blueWhiteTotalLabel = createLabel("$0.00", 410, 260, 100, 20);
+    }
+
+    private void createCheckboxes() {
+        redWhiteCheckbox = createCheckbox("Red/White", 20, 50, 100, 20);
+        whiteBlackCheckbox = createCheckbox("White/Black", 20, 80, 100, 20);
+        blueWhiteCheckbox = createCheckbox("Blue/White", 20, 110, 100, 20);
+    }
+
+    private JCheckBox createCheckbox(String text, int x, int y, int width, int height) {
+        JCheckBox checkBox = new JCheckBox(text);
+        checkBox.setBounds(x, y, width, height);
+        contentPane.add(checkBox);
+        return checkBox;
+    }
+
+    private void createPictures() {
+        redDicePictureLabel = createLabel("", 130, 50, 50, 50);
+        redDicePictureLabel.setIcon(new ImageIcon("src/unit6/red_dice.jpg"));
+        whiteDicePictureLabel = createLabel("", 130, 80, 50, 50);
+        whiteDicePictureLabel.setIcon(new ImageIcon("src/unit6/white_dice.jpg"));
+        blueDicePictureLabel = createLabel("", 130, 110, 50, 50);
+        blueDicePictureLabel.setIcon(new ImageIcon("src/unit6/blue_dice.jpg"));
+    }
+
+    private void calculateButtonActionPerformed(ActionEvent event) {
+        try {
+            // Parse quantities from text fields
+            int redQuantity = Integer.parseInt(redQuantityField.getText());
+            int whiteBlackQuantity = Integer.parseInt(whiteBlackQuantityField.getText());
+            int blueWhiteQuantity = Integer.parseInt(blueWhiteQuantityField.getText());
+
+            // Validate quantities
+            if (redQuantity <= 0 || whiteBlackQuantity <= 0 || blueWhiteQuantity <= 0) {
+                
+                // Prices for each type of dice
+                final double RED_PRICE = 10.0;
+                final double WHITE_BLACK_PRICE = 15.0;
+                final double BLUE_WHITE_PRICE = 20.0;
+
+                // Calculate totals
+                double redTotal = redQuantity * RED_PRICE;
+                double whiteBlackTotal = whiteBlackQuantity * WHITE_BLACK_PRICE;
+                double blueWhiteTotal = blueWhiteQuantity * BLUE_WHITE_PRICE;
+
+                // Update labels
+                redPriceTotalLabel.setText(String.format("$%.2f", redTotal));
+                whitePriceTotalLabel.setText(String.format("$%.2f", whiteBlackTotal));
+                blueWhiteTotalLabel.setText(String.format("$%.2f", blueWhiteTotal));
+
+                // Calculate subtotal
+                double subtotal = redTotal + whiteBlackTotal + blueWhiteTotal;
+
+                // Calculate tax (7%)
+                double tax = subtotal * 0.07;
+
+                // Calculate total
+                double total = subtotal + tax;
+
+                // Update total text fields
+                taxLabel.setText("Tax:");
+                totalLabel.setText("Total:");
+                redPriceTotalLabel.setText(String.format("$%.2f", redTotal));
+                whitePriceTotalLabel.setText(String.format("$%.2f", whiteBlackTotal));
+                blueWhiteTotalLabel.setText(String.format("$%.2f", blueWhiteTotal));
+
+            }
+            else 
+            	{ throw new NumberFormatException();
+            	
+            	}
+           
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Please enter valid integer quantities greater than 0.", "Error", JOptionPane.ERROR_MESSAGE);
+
+        }
+    }
+
+
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            new FuzzyDice().setVisible(true);
+        });
+    }
+}

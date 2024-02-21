@@ -25,6 +25,7 @@ import org.json.JSONObject;
 import javax.swing.*;
 import javax.swing.text.*;
 
+@SuppressWarnings("unused")
 public class CurrencyConverterModified extends JFrame {
 	private static final long serialVersionUID = 3919884914959388214L;
 

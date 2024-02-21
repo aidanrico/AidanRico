@@ -16,8 +16,12 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.JOptionPane;
 
+@SuppressWarnings("unused")
 public class TableOfPower extends JFrame {
-    private Container contentPane;
+	
+    private static final long serialVersionUID = -4933836246946585913L;
+    
+	private Container contentPane;
     private JLabel upperLimitLabel;
     private JTextField upperLimitTextField;
     private JButton calculateButton;

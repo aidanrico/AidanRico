@@ -12,6 +12,7 @@ import javax.swing.JPanel;
 
 public class Welcome extends JFrame {
 
+	private static final long serialVersionUID = -7521403677336243962L;
 	private Container contentPane;
 	private JPanel pictureJPanel;
 	private JLabel pictureJLabel;

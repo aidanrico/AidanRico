@@ -1,5 +1,6 @@
 package unit5;
 import java.awt.Color;
+
 import java.awt.Container;
 import java.awt.Font;
 import java.awt.Point;
@@ -23,6 +24,7 @@ import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.DocumentFilter;
 
+@SuppressWarnings("unused")
 public class TableOfPowers extends JFrame {
     private static final long serialVersionUID = 1L;
 	private Container contentPane;
