@@ -1,0 +1,7 @@
+package unit8.PrimeNumbers;
+
+import javax.swing.JFrame;
+
+public class PrimeNumbersGUI extends JFrame {
+
+}

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Move 3 elements to &apos;IntroToComputerScience/src/unit8.PrimeNumbers&apos;&#x0A;- Original project: &apos;IntroToComputerScience&apos;&#x0A;- Destination element: &apos;IntroToComputerScience/src/unit8.PrimeNumbers&apos;&#x0A;- Original elements:&#x0A;     unit8.PrimeNumbersMain.java&#x0A;     unit8.PrimeNumbersGUI.java&#x0A;     unit8.PrimeNumbersCalculator.java&#x0A;- Update references to refactored element" description="Move compilation units" destination="/src&lt;unit8.PrimeNumbers" element1="/src&lt;unit8{PrimeNumbersMain.java" element2="/src&lt;unit8{PrimeNumbersGUI.java" element3="/src&lt;unit8{PrimeNumbersCalculator.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.move" patterns="*" policy="org.eclipse.jdt.ui.moveResources" qualified="false" references="true" stamp="1709230544604" units="3" version="1.0"/>
+</session>

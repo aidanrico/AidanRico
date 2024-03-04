@@ -1,0 +1,58 @@
+package unit8.PrimeNumbers;
+
+import java.awt.Color;
+import java.awt.Container;
+import java.awt.Font;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+
+public class PrimeNumbersGUI extends JFrame {
+	private static final long serialVersionUID = 5561760673774965276L;
+	
+	private Container contentPane;
+	private JTextField upperLimitJTextField;
+	private JButton button;
+	private JTextArea area;
+	private JScrollPane scroll;
+	
+	public PrimeNumbersGUI() {
+		createUserInterface();
+	}
+
+	private void createUserInterface() {
+		// TODO Auto-generated method stub
+		
+	}
+	
+	private void setUpContentPane() {
+		contentPane = getContentPane();
+		contentPane.setLayout(null);
+		contentPane.setBackground(Color.GRAY);
+	}
+	
+	private JTextField setUpJTextField(JTextField field, String text, int x, int y, int width, int height) {
+		field = new JTextField(text);
+		field.setBounds(x, y, width, height);
+		contentPane.add(field);
+		return field;
+	}
+	
+	private JButton setUpJButton(JButton button, String text, int x, int y, int width, int height) {
+		button = new JButton(text);
+		button.setBounds(x, y, width, height);
+		contentPane.add(button);
+		return button;
+	}
+	
+	private JTextArea setUpTextArea(JTextArea area, String text, int x, int y, int width, int height) {
+		area = new JTextArea();
+		area.setFont(new Font("Arial", Font.BOLD, 12));
+		area.setEditable(false);
+		return area;
+	}
+
+}

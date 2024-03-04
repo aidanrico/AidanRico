@@ -1,0 +1,49 @@
+package unit8.PrimeNumbers;
+
+import java.awt.Container;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+
+public class PrimeNumbersGUI extends JFrame {
+	private static final long serialVersionUID = 5561760673774965276L;
+	
+	private Container contentPane;
+	private JTextField upperLimitJTextField;
+	private JButton button;
+	private JTextArea area;
+	private JScrollPane scroll;
+	
+	public PrimeNumbersGUI() {
+		createUserInterface();
+	}
+
+	private void createUserInterface() {
+		// TODO Auto-generated method stub
+		
+	}
+	
+	private void setUpContentPane() {
+		contentPane = getContentPane();
+		contentPane.setLayout(null);
+		
+	}
+	
+	private JTextField setUpJTextField(JTextField field, String text, int x, int y, int width, int height) {
+		field = new JTextField(text);
+		field.setBounds(x, y, width, height);
+		contentPane.add(field);
+		return field;
+	}
+	
+	private JButton setUpButton(JButton button, String text, int x, int y, int width, int height) {
+		button = new JButton(text);
+		button.setBounds(x, y, width, height);
+		contentPane.add(button);
+		return button;
+	}
+
+}

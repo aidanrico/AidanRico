@@ -1,0 +1,13 @@
+package unit8.PrimeNumbers;
+
+import javax.swing.JFrame;
+
+import unit8.PrimeNumbers.PrimeNumbersGUI;
+
+public class PrimeNumbersMain {
+
+	public static void main(String[] args) {
+	        PrimeNumbers app = new PrimeNumbersGUI();
+	        app.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+	}
+}
