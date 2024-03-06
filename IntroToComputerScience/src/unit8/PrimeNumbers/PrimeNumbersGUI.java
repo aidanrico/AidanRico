@@ -1,114 +1,120 @@
-package unit8.PrimeNumbers;
+ package unit8.PrimeNumbers;
 
 import java.awt.Container;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
 public class PrimeNumbersGUI extends JFrame {
-    private static final long serialVersionUID = 1003757901635498038L;
-
-	private Container contentPane;
-    private JTextField upperLimitJTextField;
-    private JButton button;
-    private JTextArea area;
+    private Container contentPane;
+    private JLabel limitLabel;
+    private JTextField limitTextField;
+    private JButton calculateButton;
+    private JTextArea textArea;
     private JScrollPane scroll;
-    
+
+    // constructor
     public PrimeNumbersGUI() {
         createUserInterface();
     }
-    
-    private void createUserInterface() {
-        setUpContentPane();
-        upperLimitJTextField = this.setUpJTextField(upperLimitJTextField, "", 50, 50, 60, 30);
-        
-        button  = this.setUpJButton(button, "Show Primes", 50, 100, 100, 30);
-        button.addActionListener(this.calculateActionListener());
-        
-        area = this.setUpJTextArea(area, 10, 200, 100, 100);
-   
-        scroll = this.setUpJScrollPane(scroll, area, 10, 200, 100, 100);
-        
-        setUpWindow();
-    }
-    
+
     private void setUpContentPane() {
-        contentPane = this.getContentPane();
+        contentPane = getContentPane();
         contentPane.setLayout(null);
     }
-    
-    private JTextField setUpJTextField(JTextField field, String text, int x, int y, int width, int height) {
+
+    private JLabel setUpLabel(JLabel label, String text, int x, int y, int width, int height) {
+        label = new JLabel(text);
+        label.setBounds(x, y, width, height);
+        contentPane.add(label);
+        return label;
+    }
+
+    private JTextField setUpTextField(JTextField field, String text, int x, int y, int width, int height) {
         field = new JTextField(text);
         field.setBounds(x, y, width, height);
+        field.setHorizontalAlignment(JTextField.CENTER);
         contentPane.add(field);
         return field;
     }
-    
-    private JButton setUpJButton(JButton button, String text, int x, int y, int width, int height) {
+
+    private JButton setUpButton(JButton button, String text, int x, int y, int width, int height) {
         button = new JButton(text);
         button.setBounds(x, y, width, height);
         contentPane.add(button);
         return button;
     }
-    
-    private JTextArea setUpJTextArea(JTextArea area, int x, int y, int width, int height) {
+
+    private void setUpWindow() {
+        setTitle("Prime numbers");
+        setBounds(400, 400, 400, 400);
+        setVisible(true);
+        setResizable(false);
+    }
+
+    private JTextArea setUpJTextArea(JTextArea area) {
         area = new JTextArea();
-        area.setBounds(x, y, width, height);
-        contentPane.add(area);
+        area.setFont(new Font("Arial Black", Font.BOLD, 14));
+        area.setEditable(false);
         return area;
     }
 
-    private JScrollPane setUpJScrollPane(JScrollPane scroll, JTextArea area, int x, int y, int width, int height) {
-        scroll = new JScrollPane(area);
-        scroll.setBounds(x, y, width, height);
-        contentPane.add(scroll);
-        return scroll;
-        
+    private JScrollPane setUpJScrollPane(JScrollPane scrollPane, JTextArea area, int x, int y, int width, int height) {
+        scrollPane = new JScrollPane(area);
+        scrollPane.setBounds(x, y, width, height);
+        contentPane.add(scrollPane);
+        return scrollPane;
     }
-    
-    private void setUpWindow(){
-        setTitle("Primes");
-        setVisible(true);
-        setResizable(false);
-        setBounds(200, 200, 300, 400);
+
+    // user interface
+    private void createUserInterface() {
+        setUpContentPane();
+        limitLabel = setUpLabel(limitLabel, "Upper Limit:", 80, 20, 200, 50);
+
+        limitTextField = setUpTextField(limitTextField, "", 220, 20, 150, 50);
+        limitTextField.addActionListener(createCalculateActionListener());
+
+        calculateButton = setUpButton(calculateButton, "Calculate", 100, 80, 200, 50);
+        calculateButton.addActionListener(createCalculateActionListener());
+
+        textArea = setUpJTextArea(textArea);
+        scroll = setUpJScrollPane(scroll, textArea, 10, 140, 380, 210);
+
+        setUpWindow();
     }
-   
-    
-    //listener - action
-    private ActionListener calculateActionListener() {
-        ActionListener listener = new ActionListener()
-        {
-            public void actionPerformed(ActionEvent event)
-            {
+
+    private void calculateActionPerformed(ActionEvent event) {
+        textArea.setText("");
+
+        try {
+            int a = Integer.parseInt(limitTextField.getText());
+            PrimeNumbersCalculator calculator = new PrimeNumbersCalculator();
+
+            if (calculator.isPrime(a)) {
+                textArea.append("Number is prime\n");
+            } else {
+                textArea.append("Number is not prime\n" + calculator.findPrimeNumbers(a));
+            }
+        } catch (NumberFormatException error) {
+            JOptionPane.showMessageDialog(null, "Please enter an upper limit. Thank you.", "ERROR",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    // listener
+    private ActionListener createCalculateActionListener() {
+        return new ActionListener() {
+            public void actionPerformed(ActionEvent event) {
                 calculateActionPerformed(event);
             }
         };
-        
-        return listener;
-    }
-    
-    private void calculateActionPerformed(ActionEvent event) {
-        try {
-            int upperLimit = Integer.parseInt(upperLimitJTextField.getText());
-            
-            if(upperLimit > 0 && upperLimit <= 10000) {
-                PrimeNumbersCalculator calculator = new PrimeNumbersCalculator();
-                String primes = calculator.getAllPrimes(upperLimit);
-                
-                System.out.println(primes);
-                area.setText(primes);
-            }
-            else {
-                //error
-            }
-            
-        } catch(Exception error) {
-            //error
-        }
     }
 }
