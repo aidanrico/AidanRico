@@ -1,7 +1,6 @@
 package unit8.PrimeNumbers;
 
 public class PrimeNumbersCalculator {
-//logic
 	public boolean isPrime(int number) {
 		if (number <= 1) {
 			return false;
@@ -25,5 +24,4 @@ public class PrimeNumbersCalculator {
 
 		return primes;
 	}
-
 }

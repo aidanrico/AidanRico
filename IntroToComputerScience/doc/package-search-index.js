@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"unit1"},{"l":"unit12"},{"l":"unit2"},{"l":"unit3"},{"l":"unit4"},{"l":"unit5"},{"l":"unit6"},{"l":"unit8"},{"l":"unit8.PrimeNumbers"},{"l":"unit8.TemperatureConverter"},{"l":"unit9.InterestCalculator"}];updateSearchResults();

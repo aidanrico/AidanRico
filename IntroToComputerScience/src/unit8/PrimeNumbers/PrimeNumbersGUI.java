@@ -14,7 +14,9 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
 public class PrimeNumbersGUI extends JFrame {
-    private Container contentPane;
+    private static final long serialVersionUID = 7597035481198373714L;
+    
+	private Container contentPane;
     private JLabel limitLabel;
     private JTextField limitTextField;
     private JButton calculateButton;
