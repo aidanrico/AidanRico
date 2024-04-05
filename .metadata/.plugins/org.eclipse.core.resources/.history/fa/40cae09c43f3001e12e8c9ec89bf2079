@@ -1,0 +1,19 @@
+package unit10.FundraiseerCalculator;
+
+import javax.swing.JFrame;
+
+import unit10.FundraiserGUI;
+
+public class Main 
+{
+	
+	// main method
+	public static void main( String args[] ) 
+	{
+	   FundraiserGUI application = new FundraiserGUI();
+	   application.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+	
+	} 
+	
+
+}

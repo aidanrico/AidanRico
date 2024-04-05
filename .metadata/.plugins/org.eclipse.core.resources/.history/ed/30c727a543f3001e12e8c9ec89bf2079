@@ -1,0 +1,163 @@
+package unit10.FundraiseerCalculator;
+
+//Calculates the amount of a donation after expenses and then totals
+//repeated donations.
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+
+
+public class FundraiserGUI extends JFrame
+{
+			//content pane
+			private Container contentPane;
+			
+			// JLabel and JTextField to hold donation
+			private JLabel donationJLabel;
+			private JTextField donationJTextField;
+			
+			// JLabel and JTextField to display amount after expenses
+			private JLabel afterExpensesJLabel;
+			private JTextField afterExpensesJTextField;
+			
+			// JLabel and JTextField to display total amount raised
+			private JLabel totalRaisedJLabel;
+			private JTextField totalRaisedJTextField;
+			
+			// JButton to allow user to enter donation
+			private JButton donateJButton;
+			
+		
+			
+			// no-argument constructor
+			public FundraiserGUI() 
+			{
+			   createUserInterface();
+			}
+			
+			// create and position GUI components; register event handlers
+			private void createUserInterface()
+			{
+			   // get content pane for attaching GUI components
+			   this.setUpContentPane();
+			   // set up donationJLabel
+			   donationJLabel = this.setUpLabel(donationJLabel, "Donation:", 16, 16, 80, 20);
+			   // set up donationJTextField
+			   donationJTextField = this.setUpTextField(donationJTextField, "", 122, 16, 120, 21);
+			   donationJTextField.addKeyListener(createTextFieldsListener());
+			   // set up afterExpensesJLabel
+			   afterExpensesJLabel = this.setUpLabel(afterExpensesJLabel, "After expenses:", 16, 48, 102, 20);
+			   // set up afterExpensesJTextField
+			   afterExpensesJTextField = this.setUpTextField(afterExpensesJTextField, "$0.00", 122, 48, 120, 20);
+			   afterExpensesJTextField.setEditable( false );
+			   // set up totalRaisedJLabel
+			   totalRaisedJLabel = this.setUpLabel(totalRaisedJLabel, "Total raised:", 16, 80, 88, 20);
+			   // set up totalRaisedJTextField
+			   totalRaisedJTextField = this.setUpTextField(totalRaisedJTextField, "$0.00", 122, 80, 120, 20);
+			   totalRaisedJTextField.setEditable( false );			   
+			   // set up donateJButton
+			   donateJButton = this.setUpButton(donateJButton, "Donate", 63, 112, 122, 24);
+			   donateJButton.addActionListener(createCalculateActionListener());
+			   // set properties of application's window
+			   this.setUpWindow();
+			} // end method createUserInterface
+			
+			
+
+			//set up the content pane
+			private void setUpContentPane()
+			{
+				contentPane = getContentPane();
+				contentPane.setLayout(null);
+				contentPane.setBackground(new Color(255, 255, 255));
+			}
+			
+			
+			//set up a label
+			private JLabel setUpLabel(JLabel label, String text, int x, int y, int width, int height)
+			{
+				label = new JLabel(text);
+				label.setBounds(x, y, width, height);
+				label.setFont(new Font("Arial Black", Font.BOLD, 12));
+				contentPane.add(label);
+				return label;
+			}
+			
+			//set up text field
+			private JTextField setUpTextField(JTextField field, String text, int x, int y, int width, int height)
+			{
+				field = new JTextField(text);
+				field.setBounds(x, y, width, height);
+				field.setFont(new Font("Arial Black", Font.BOLD, 12));
+				field.setHorizontalAlignment(JTextField.CENTER);
+				contentPane.add(field);
+				return field;
+			}
+			
+			//set up button
+			private JButton setUpButton(JButton button, String text, int x, int y, int width, int height)
+			{
+				button = new JButton(text);
+				button.setBounds(x, y, width, height);
+				button.setFont(new Font("Arial Black", Font.BOLD, 12));
+				contentPane.add(button);
+				return button;
+			}
+			
+			//set up a window
+			private void setUpWindow()
+			{
+				this.setTitle("Fundraiser"); 
+				this.setBounds(400,400,263, 174);            
+				this.setVisible( true );                
+				this.setResizable(false);
+			}
+			
+			private void displayErrorMessage(String message, String title)
+			{
+				JOptionPane.showMessageDialog(null, message, title, JOptionPane.ERROR_MESSAGE);
+			}
+			
+			
+			
+			
+		    /*Extra Credit: Event Handlers and Listeners code are located below this comment */	
+			//Button Action
+			private ActionListener createCalculateActionListener()
+			{
+				ActionListener listener = new ActionListener()
+				{
+					public void actionPerformed(ActionEvent event)
+					{
+						
+					}
+				};
+				return listener;
+			}
+			
+			
+			
+			//Listens to the keyboard
+			private KeyListener createTextFieldsListener()
+			{
+					KeyListener listener = new KeyAdapter()
+					{
+						public void keyPressed(KeyEvent event)
+						{
+							donationJTextFieldKeyPressed(event);
+						}
+					};
+					return listener;
+			}
+			
+			//clear afterExpensesJTextField
+			private void donationJTextFieldKeyPressed(KeyEvent event)
+			{
+			   // clear afterExpensesJTextField
+			   afterExpensesJTextField.setText( "" );
+			
+			} 
+	
+
+} // end class FundraiserGUI
+
