@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename package &apos;unit12.FlagQuiz.Images&apos; to &apos;unit12.FlagQuiz&apos;&#x0A;- Original project: &apos;IntroToComputerScience&apos;&#x0A;- Original element: &apos;IntroToComputerScience/src/unit12.FlagQuiz.Images&apos;&#x0A;- Renamed element: &apos;IntroToComputerScience/src/unit12.FlagQuiz&apos;&#x0A;- Update references to refactored element&#x0A;- Update fully qualified names in &apos;*&apos; files&#x0A;- Update textual occurrences in comments and strings&#x0A;- Rename subpackages of the package" description="Rename package &apos;unit12.FlagQuiz.Images&apos;" flags="589830" hierarchical="true" id="org.eclipse.jdt.ui.rename.package" input="/src&lt;unit12.FlagQuiz.Images" name="unit12.FlagQuiz" patterns="*" qualified="true" references="true" stamp="1713375294818" textual="true" version="1.0"/>
+</session>
