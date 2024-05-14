@@ -1,22 +1,32 @@
 package archive;
 
-import java.awt.*;
-import java.awt.event.*;
-import java.text.*;
-import javax.swing.*;
-import javax.swing.border.*;
+import java.awt.Container;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.ButtonGroup;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JRadioButton;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
 
 public class StudentGradesUpdated extends JFrame 
 {
     private static final long serialVersionUID = 9042982575245916934L;
     
-	// content Pane
+    // content Pane
     private Container contentPane;
     // JPanel for user inputs
     private JPanel inputGradeJPanel;
     
-    // course name label
-    JLabel courseNameJLabel;
+    // course name label and text field
+    private JLabel courseNameJLabel;
+    private JTextField courseNameJTextField;
     
     // JLabel and JTextField for student name
     private JLabel studentNameJLabel;
@@ -46,15 +56,15 @@ public class StudentGradesUpdated extends JFrame
     private JTextArea displayJTextArea;
     
     // JScrollPane to allow scrolling in the text area
-    JScrollPane scroll;
+    private JScrollPane scroll;
     
     // JLabel and JTextField to display the class average
     private JLabel classAverageJLabel;
     private JTextField classAverageJTextField;
     
     // course name and designation
-    String courseName = "";
-    String designation = "";
+    private String courseName = "";
+    private String designation = "";
     
     // initialize number of students to zero
     private int studentCount = 0;
@@ -66,139 +76,139 @@ public class StudentGradesUpdated extends JFrame
     private final int SECOND_GRADE = 1;
     
     // array of students' names
-    String[] studentNames = new String[MAXIMUM_STUDENTS];
+    private String[] studentNames = new String[MAXIMUM_STUDENTS];
     
     // array of students' grades
-    double[][] studentGrades = new double[MAXIMUM_STUDENTS][NUMBER_OF_SEMESTERS];
+    private double[][] studentGrades = new double[MAXIMUM_STUDENTS][NUMBER_OF_SEMESTERS];
     
     // initialize total of all student averages to zero
-    double totalAverage = 0.0;
+    private double totalAverage = 0.0;
     
     // constructor
-    public StudentGradesUpdated()
-    {
+    public StudentGradesUpdated() {
         createUserInterface();
     }
     
     // create and position GUI components; register event handlers
-    private void createUserInterface()
-    {
+    private void createUserInterface() {
         // get content pane for attaching GUI components
         contentPane = getContentPane();
-        contentPane.setLayout( null ); 
+        contentPane.setLayout(null); 
 
         // set up courseNameJLabel
         courseNameJLabel = new JLabel();
-        courseNameJLabel.setBounds( 16, 16, 100, 21 );
-        courseNameJLabel.setText( "Course Name:" );
-        contentPane.add( courseNameJLabel );
+        courseNameJLabel.setBounds(16, 16, 100, 21);
+        courseNameJLabel.setText("Course Name:");
+        contentPane.add(courseNameJLabel);
         
+        // set up courseNameJTextField
+        courseNameJTextField = new JTextField();
+        courseNameJTextField.setBounds(122, 16, 140, 21);
+        contentPane.add(courseNameJTextField);
+
         // set up studentNameJLabel
         studentNameJLabel = new JLabel();
-        studentNameJLabel.setBounds( 16, 56, 100, 21 );
-        studentNameJLabel.setText( "Student Name:" );
-        contentPane.add( studentNameJLabel );
+        studentNameJLabel.setBounds(16, 56, 100, 21);
+        studentNameJLabel.setText("Student Name:");
+        contentPane.add(studentNameJLabel);
         
         // set up studentNameJTextField
         studentNameJTextField = new JTextField();
-        studentNameJTextField.setBounds( 122, 56, 140, 21 );
-        contentPane.add( studentNameJTextField );
+        studentNameJTextField.setBounds(122, 56, 140, 21);
+        contentPane.add(studentNameJTextField);
         
         // set up semester1JLabel
         semester1JLabel = new JLabel();
-        semester1JLabel.setBounds( 16, 96, 80, 21 );
-        semester1JLabel.setText( "Semester 1:" );
-        contentPane.add( semester1JLabel );
+        semester1JLabel.setBounds(16, 96, 80, 21);
+        semester1JLabel.setText("Semester 1:");
+        contentPane.add(semester1JLabel);
         
         // set up semester1JTextField
         semester1JTextField = new JTextField();
-        semester1JTextField.setBounds( 122, 96, 40, 21 );
-        contentPane.add( semester1JTextField );
+        semester1JTextField.setBounds(122, 96, 40, 21);
+        contentPane.add(semester1JTextField);
         
         // set up semester2JLabel
         semester2JLabel = new JLabel();
-        semester2JLabel.setBounds( 16, 136, 80, 21 );
-        semester2JLabel.setText( "Semester 2:" );
-        contentPane.add( semester2JLabel );
+        semester2JLabel.setBounds(16, 136, 80, 21);
+        semester2JLabel.setText("Semester 2:");
+        contentPane.add(semester2JLabel);
         
         // set up semester2JTextField
         semester2JTextField = new JTextField();
-        semester2JTextField.setBounds( 122, 136, 40, 21 );
-        contentPane.add( semester2JTextField );
+        semester2JTextField.setBounds(122, 136, 40, 21);
+        contentPane.add(semester2JTextField);
         
         // set up submitGradesJButton
         submitGradesJButton = new JButton();
-        submitGradesJButton.setBounds( 16, 176, 144, 24 );
-        submitGradesJButton.setText( "Submit Grades" );
-        contentPane.add( submitGradesJButton );
+        submitGradesJButton.setBounds(16, 176, 144, 24);
+        submitGradesJButton.setText("Submit Grades");
+        contentPane.add(submitGradesJButton);
         submitGradesJButton.addActionListener(
-            new ActionListener() 
-            {
-                public void actionPerformed( ActionEvent event )
-                {
-                    submitGradesJButtonActionPerformed( event );
+            new ActionListener() {
+                public void actionPerformed(ActionEvent event) {
+                    submitGradesJButtonActionPerformed(event);
                 }
             }
         );
         
         // set up numericJRadioButton
         numericJRadioButton = new JRadioButton();
-        numericJRadioButton.setBounds( 16, 216, 100, 24 );
-        numericJRadioButton.setText( "Numeric" );
+        numericJRadioButton.setBounds(16, 216, 100, 24);
+        numericJRadioButton.setText("Numeric");
         numericJRadioButton.setSelected(true);
-        contentPane.add( numericJRadioButton );
+        contentPane.add(numericJRadioButton);
         
         // set up letterJRadioButton
         letterJRadioButton = new JRadioButton();
-        letterJRadioButton.setBounds( 122, 216, 100, 24 );
-        letterJRadioButton.setText( "Letter" );
-        contentPane.add( letterJRadioButton );
+        letterJRadioButton.setBounds(122, 216, 100, 24);
+        letterJRadioButton.setText("Letter");
+        contentPane.add(letterJRadioButton);
         
         // set up gpaJRadioButton
         gpaJRadioButton = new JRadioButton();
-        gpaJRadioButton.setBounds( 228, 216, 100, 24 );
-        gpaJRadioButton.setText( "GPA" );
-        contentPane.add( gpaJRadioButton );
+        gpaJRadioButton.setBounds(228, 216, 100, 24);
+        gpaJRadioButton.setText("GPA");
+        contentPane.add(gpaJRadioButton);
         
         // set up displayButtonGroup
         displayButtonGroup = new ButtonGroup();
-        displayButtonGroup.add( numericJRadioButton );
-        displayButtonGroup.add( letterJRadioButton );
-        displayButtonGroup.add( gpaJRadioButton );
+        displayButtonGroup.add(numericJRadioButton);
+        displayButtonGroup.add(letterJRadioButton);
+        displayButtonGroup.add(gpaJRadioButton);
         
         // set up displayJLabel
         displayJLabel = new JLabel();
-        displayJLabel.setBounds( 16, 256, 100, 21 );
-        displayJLabel.setText( "Display:" );
-        contentPane.add( displayJLabel );
+        displayJLabel.setBounds(16, 256, 100, 21);
+        displayJLabel.setText("Display:");
+        contentPane.add(displayJLabel);
         
         // set up displayJTextArea
         displayJTextArea = new JTextArea();
-        displayJTextArea.setEditable( false );
+        displayJTextArea.setEditable(false);
         
         // set up scroll
-        scroll = new JScrollPane( displayJTextArea );
-        scroll.setBounds( 16, 288, 360, 120 );
-        contentPane.add( scroll );
+        scroll = new JScrollPane(displayJTextArea);
+        scroll.setBounds(16, 288, 360, 120);
+        contentPane.add(scroll);
         
         // set up classAverageJLabel
         classAverageJLabel = new JLabel();
-        classAverageJLabel.setBounds( 16, 424, 100, 21 );
-        classAverageJLabel.setText( "Class Average:" );
-        contentPane.add( classAverageJLabel );
+        classAverageJLabel.setBounds(16, 424, 100, 21);
+        classAverageJLabel.setText("Class Average:");
+        contentPane.add(classAverageJLabel);
         
         // set up classAverageJTextField
         classAverageJTextField = new JTextField();
-        classAverageJTextField.setBounds( 122, 424, 50, 21 );
-        classAverageJTextField.setEditable( false );
-        contentPane.add( classAverageJTextField );
+        classAverageJTextField.setBounds(122, 424, 50, 21);
+        classAverageJTextField.setEditable(false);
+        contentPane.add(classAverageJTextField);
         
         // set properties of application's window
-        setTitle( "Student Grades" ); // set title bar string
-        setSize( 400, 500 );          // set window size
-        setVisible( true );           // display window
-        
-    } // end method createUserInterface
+        setTitle("Student Grades");
+        setSize(400, 500);
+        setVisible(true);        
+    }
     
     // convert numeric grade to letter grade
     private String getLetterGrade(double grade) {
@@ -251,8 +261,7 @@ public class StudentGradesUpdated extends JFrame
     }
     
     // perform tasks when submitGradesJButton is clicked
-    private void submitGradesJButtonActionPerformed(ActionEvent event)
-    {
+    private void submitGradesJButtonActionPerformed(ActionEvent event) {
         try {
             // get user input
             String nameOfStudent = studentNameJTextField.getText();
@@ -305,8 +314,7 @@ public class StudentGradesUpdated extends JFrame
     }
     
     // main method
-    public static void main(String[] args) 
-    {
+    public static void main(String[] args) {
         StudentGradesUpdated application = new StudentGradesUpdated();
         application.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }

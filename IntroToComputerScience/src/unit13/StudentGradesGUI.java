@@ -18,10 +18,11 @@ import javax.swing.JTextField;
 
 public class StudentGradesGUI extends JFrame {
     private static final long serialVersionUID = 2896087324998554518L;
-    
-	private Container contentPane;
+
+    private Container contentPane;
     private JPanel inputGradeJPanel;
     private JLabel courseNameJLabel;
+    private JTextField courseNameJTextField;
     private JLabel studentNameJLabel;
     private JTextField studentNameJTextField;
     private JLabel semester1JLabel;
@@ -56,6 +57,10 @@ public class StudentGradesGUI extends JFrame {
         courseNameJLabel.setText("Course Name:");
         contentPane.add(courseNameJLabel);
         
+        courseNameJTextField = new JTextField();
+        courseNameJTextField.setBounds(122, 16, 140, 21);
+        contentPane.add(courseNameJTextField);
+
         studentNameJLabel = new JLabel();
         studentNameJLabel.setBounds(16, 56, 100, 21);
         studentNameJLabel.setText("Student Name:");
