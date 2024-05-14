@@ -1,0 +1,19 @@
+package unit15;
+
+public class Song {
+	private String title;
+	private int duration; //secs
+	private String date;
+	private String genre;
+	
+	public Song(String title, int duration, String date, String genre) {
+		this.title = title;
+		this.duration = duration;
+		this.date = date;
+		this.genre = genre;
+	}
+	
+	public String getTitle() {
+		return this.title;
+	}
+}

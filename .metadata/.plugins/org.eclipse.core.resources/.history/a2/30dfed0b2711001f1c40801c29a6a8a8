@@ -1,0 +1,15 @@
+package unit15;
+
+import java.util.ArrayList;
+
+public class Artist {
+	private String name;
+	private String dob;
+	
+	private ArrayList<Song> songs;
+	
+	public Artist(String name, String dob) {
+		
+	}
+	
+}
