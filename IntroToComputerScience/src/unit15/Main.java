@@ -15,6 +15,6 @@ public class Main {
 		ruv.addSong(tissue);
 		ruv.addSong(ruvSong);
 		
-		System.out.println(ruv.getSongs().get(0).getTitle());
+		//System.out.println(ruv.getSongs().get(0).getTitle());
 	}
 }

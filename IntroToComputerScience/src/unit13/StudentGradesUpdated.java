@@ -146,6 +146,7 @@ public class StudentGradesUpdated extends JFrame
         numericJRadioButton = new JRadioButton();
         numericJRadioButton.setBounds( 16, 216, 100, 24 );
         numericJRadioButton.setText( "Numeric" );
+        numericJRadioButton.setSelected(true);
         contentPane.add( numericJRadioButton );
         
         // set up letterJRadioButton
@@ -189,7 +190,7 @@ public class StudentGradesUpdated extends JFrame
         
         // set up classAverageJTextField
         classAverageJTextField = new JTextField();
-        classAverageJTextField.setBounds( 122, 424, 40, 21 );
+        classAverageJTextField.setBounds( 122, 424, 50, 21 );
         classAverageJTextField.setEditable( false );
         contentPane.add( classAverageJTextField );
         
