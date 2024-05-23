@@ -1,8 +1,0 @@
-package unit13;
-
-public class StudentGradesApp {
-    public static void main(String[] args) {
-        StudentGradesGUI application = new StudentGradesGUI();
-        application.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    }
-}

@@ -55,7 +55,7 @@ public class Microwave extends JFrame
 	   displayJLabel = this.setUpLabel(displayJLabel, "00:00", 31, 13, 120, 30);
 	   displayJLabel.addPropertyChangeListener(this.setUpPropertyChangeListener());
 	   this.setUpButtons();
-	   setUpWindow();  
+	   setUpWindow();
    }
    
    
