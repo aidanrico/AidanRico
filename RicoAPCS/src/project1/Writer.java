@@ -6,7 +6,7 @@ import java.io.FileWriter;
 
 public class Writer
 {
-    // instance variables /attributes	
+    // instance variables and attributes	
 	private String filePath;
 	private String filename;
 	
