@@ -4,9 +4,9 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 
-public class Writer
+public class Writer 
 {
-    // instance variables and attributes	
+	//instance variables /attributes
 	private String filePath;
 	private String filename;
 	
@@ -18,29 +18,31 @@ public class Writer
 	}
 	
 	//getters and setters
+	
 	public String getFilePath()
 	{
 		return this.filePath;
 	}
-	public void setFilePath(String filename)
+	public void setFilePath(String filePath)
 	{
 		this.filePath = filePath;
 	}
-	public String getFileName()
+
+	public String getFilename() 
 	{
-		return this.filename;
+		return filename;
 	}
-	public void setFileName(String filename)
+
+	public void setFilename(String filename) 
 	{
 		this.filename = filename;
 	}
-	
-	//helper method
+	//helper
 	private void performWrite(String str, boolean append)
 	{
 		try
 		{
-			String directory = this.filePath + File.separator + this.filename;
+			String directory = this.filePath + File.separator + this.filename;	
 			File file = new File(directory);
 			FileWriter fstream = new FileWriter(file, append);
 			BufferedWriter in = new BufferedWriter(fstream);
@@ -51,17 +53,18 @@ public class Writer
 		{
 			error.printStackTrace();
 		}
+		
+		
 	}
 	
 	public void writeToFile(String str)
 	{
 		this.performWrite(str, false);
 	}
-	
 	public void appendToFile(String str)
 	{
 		this.performWrite(str, true);
 	}
 	
-}
 	
+}
