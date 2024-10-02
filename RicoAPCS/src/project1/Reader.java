@@ -36,7 +36,7 @@ public class Reader
 		this.filename = filename;
 	}
 	
-	public static boolean fileExists()
+	public static boolean fileExists(String directory)
 	{
 		try
 		{
