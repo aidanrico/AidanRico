@@ -2,8 +2,10 @@ package project1;
 
 import java.util.ArrayList;
 
+@SuppressWarnings("unused")
 public class Main 
 {
+
 
 	public static void main(String[] args) throws Exception
 	{
@@ -42,7 +44,15 @@ public class Main
 		
 		String original = c.getSource(encrypted, c.getKeycode().substring(0,1));
 		System.out.println(original);
-	
+		
+		//Testing Scrambler
+		Scrambler scrambler = new Scrambler("HADLET");
+		String scrambled = scrambler.scramble();
+		String unscrambled = scrambler.unscramble(scrambled);
+		
+		System.out.println(scrambled); //HLAEDT
+		System.out.println(unscrambled); //HADLET
+		
 	
 	}
 
