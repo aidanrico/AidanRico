@@ -10,10 +10,15 @@ public class SecureMessage {
 			//path: src/project1/
 			//name: source
 		//Call the getList and store the value as an array
+		//Create a Cryptic object
 			
 		try {
 			Reader reader = new Reader(filename, "src/project1/");
 			ArrayList<String> array = reader.getList();
+			
+			Cryptic cryptic = new Cryptic();
+			
+			
 			
 			
 		} catch(Exception error) {
