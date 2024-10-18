@@ -16,6 +16,7 @@ public class SecureMessage {
 		
 		try {
 			Reader reader = new Reader(filename, "src/project1/");
+			Writer writer = new Writer(filename, "src/project1/");
 			ArrayList<String> array = reader.getList();
 			
 			Cryptic cryptic = new Cryptic();
@@ -27,6 +28,8 @@ public class SecureMessage {
 				String encryptedMessage = cryptic.encrypt(message, key);
 				fullMessage += encryptedMessage;
 			}
+			
+			writer.writeToFile(fullMessage);
 			
 			
 		} catch(Exception error) {
