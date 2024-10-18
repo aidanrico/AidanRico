@@ -11,6 +11,7 @@ public class SecureMessage {
 			//name: source
 		//Call the getList and store the value as an array
 		//Create a Cryptic object
+		// Make a loop using the list; call the encrypt method to encrypt the entire source message
 			
 		try {
 			Reader reader = new Reader(filename, "src/project1/");
@@ -19,6 +20,11 @@ public class SecureMessage {
 			Cryptic cryptic = new Cryptic();
 			
 			
+			for(int i = 0; i < array.size(); i++) {
+				String message = array.get(i);
+				String key = cryptic.getKeycode();
+				String encryptedMessage = cryptic.encrypt(message, key);
+			}
 			
 			
 		} catch(Exception error) {
