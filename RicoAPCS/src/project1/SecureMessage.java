@@ -15,13 +15,13 @@ public class SecureMessage {
 		// create a Writer object - push (same parameter as reader) - push
 		
 		try {
-			Reader reader = new Reader(filename, "src/project1/");
-			Writer writer = new Writer(filename, "src/project1/");
+			Reader reader = new Reader(filename, "src/project1/"); //your parameters are reversed
+			Writer writer = new Writer(filename, "src/project1/"); //your parameters are reversed
 			ArrayList<String> array = reader.getList();
 			
 			Cryptic cryptic = new Cryptic();
 			
-			String fullMessage = null;
+			String fullMessage = null; //initialize this to an empty String
 			for(int i = 0; i < array.size(); i++) {
 				String message = array.get(i);
 				String key = cryptic.getKeycode();
