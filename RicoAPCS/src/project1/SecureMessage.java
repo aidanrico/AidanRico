@@ -4,45 +4,72 @@ import java.util.ArrayList;
 
 public class SecureMessage {
 
-	public void encryptMessage(String filename) {
-		//create a try-catch block - push
-		// Inside the try - create Reader object
-			//path: src/project1/
-			//name: source
-		//Call the getList and store the value as an array
-		//Create a Cryptic object
-		// Make a loop using the list; call the encrypt method to encrypt the entire source message
-		// create a Writer object - push (same parameter as reader) - push
-		
-		try {
-			Reader reader = new Reader(filename, "src/project1/"); //your parameters are reversed
-			Writer writer = new Writer(filename, "src/project1/"); //your parameters are reversed
-			ArrayList<String> array = reader.getList();
-			
-			Cryptic cryptic = new Cryptic();
-			
-			String fullMessage = null; //initialize this to an empty String
-			for(int i = 0; i < array.size(); i++) {
-				String message = array.get(i);
-				String key = cryptic.getKeycode();
-				String encryptedMessage = cryptic.encrypt(message, key);
-				fullMessage += encryptedMessage;
-			}
-			
-			writer.writeToFile(fullMessage);
-			
-			
-		} catch(Exception error) {
-			
-		}
-	}
-	
-	public void decryptMesssage() {
-		
-	}
-	
-	public static void main(String[] args) {
-		
-	}
-	
+    public void encryptMessage(String filename) {
+        try {
+            // Create Reader and Writer objects with correct parameters
+            Reader reader = new Reader("src/project1/", filename);
+            Writer writer = new Writer("src/project1/", filename);
+            
+            // Retrieve the list of lines from the file
+            ArrayList<String> array = reader.getList();
+            
+            // Initialize Cryptic object for encryption
+            Cryptic cryptic = new Cryptic();
+            
+            // Initialize the final message to an empty string
+            StringBuilder fullMessage = new StringBuilder();
+            
+            // Loop through each line in the array and encrypt it
+            for (String message : array) {
+                String key = cryptic.getKeycode();
+                String encryptedMessage = cryptic.encrypt(message, key);
+                fullMessage.append(encryptedMessage).append("\n"); // Append each encrypted line
+            }
+            
+            // Write the encrypted message to the file
+            writer.writeToFile(fullMessage.toString());
+            
+        } catch (Exception error) {
+            error.printStackTrace();
+        }
+    }
+    
+    public void decryptMessage(String filename) {
+        try {
+            // Create Reader and Writer objects with correct parameters
+            Reader reader = new Reader("src/project1/", filename);
+            Writer writer = new Writer("src/project1/", "decrypted_" + filename);
+            
+            // Retrieve the list of encrypted lines from the file
+            ArrayList<String> array = reader.getList();
+            
+            // Initialize Cryptic object for decryption
+            Cryptic cryptic = new Cryptic();
+            
+            // Initialize the decrypted message
+            StringBuilder decryptedMessage = new StringBuilder();
+            
+            // Loop through each encrypted line and decrypt it
+            for (String encryptedLine : array) {
+                String key = cryptic.getKeycode();
+                String decryptedLine = cryptic.decrypt(encryptedLine, key);
+                decryptedMessage.append(decryptedLine).append("\n"); // Append each decrypted line
+            }
+            
+            // Write the decrypted message to a new file with prefix "decrypted_"
+            writer.writeToFile(decryptedMessage.toString());
+            
+        } catch (Exception error) {
+            error.printStackTrace();
+        }
+    }
+    
+    public static void main(String[] args) {
+        SecureMessage secureMessage = new SecureMessage();
+        
+        // Test encrypting and decrypting a file
+        String filename = "Test.txt";
+        secureMessage.encryptMessage(filename);
+        secureMessage.decryptMessage(filename);
+    }
 }
