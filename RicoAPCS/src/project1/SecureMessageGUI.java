@@ -14,12 +14,15 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
 public class SecureMessageGUI extends JFrame {
-    protected static final String message = null;
+    private static final long serialVersionUID = 1L;
+	protected static final String message = null;
 	private Container contentPane;
-    private JLabel messageJLabel;
+    @SuppressWarnings("unused")
+	private JLabel messageJLabel;
     private JTextArea messageTextArea;
     private JButton EncryptJButton, DecryptJButton;
-    private JScrollPane scroll;
+    @SuppressWarnings("unused")
+	private JScrollPane scroll;
 
     // no-argument constructor
     public SecureMessageGUI() {
@@ -41,7 +44,7 @@ public class SecureMessageGUI extends JFrame {
         DecryptJButton.addActionListener(createDecryptActionListener());
 
         setUpWindow();
-    }
+
 
     private void setUpContentPane() {
         contentPane = getContentPane();
