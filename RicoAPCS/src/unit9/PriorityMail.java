@@ -1,16 +1,28 @@
 package unit9;
 
-public class PriorityMail extends Mail { // A PriorityMail is a mail
+public abstract class PriorityMail extends Mail { // A PriorityMail is a mail
 
 	// double weight, double postage, double insurance
 	// String from_address, String to_address
 	
+	private final double POSTAGE = 5.0;
 	public PriorityMail() {
 		super(); // calls the parent's default constructor
 	}
 	
-	public PriorityMail(double weight, double postage, double insurance, String from_address, String to_address) {
-		super(weight, postage, insurance, from_address, to_address);
+	public PriorityMail(double weight, String from_address, String to_address) {
+		super(weight, from_address, to_address);
+	}
+	
+	public double calculatePostage() {
+		if(getWeight() < 1.0)
+			return POSTAGE;
+		else
+			return POSTAGE * getWeight();
+	}
+	
+	public double calculateInsurance() {
+		return 0.0;
 	}
 	
 }
