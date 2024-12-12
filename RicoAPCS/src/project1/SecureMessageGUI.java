@@ -44,6 +44,7 @@ public class SecureMessageGUI extends JFrame {
         DecryptJButton.addActionListener(createDecryptActionListener());
 
         setUpWindow();
+    }
 
 
     private void setUpContentPane() {
