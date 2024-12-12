@@ -42,7 +42,7 @@ public class Book extends Object {
 	public void setCount(int count) {
 		this.count = count;
 	}
-	public boolean isAvailability() {
+	public boolean isAvailable() {
 		return availability;
 	}
 	public void setAvailability(boolean availability) {
