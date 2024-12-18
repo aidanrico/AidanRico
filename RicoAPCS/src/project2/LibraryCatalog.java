@@ -17,6 +17,7 @@ public class LibraryCatalog {
 	
 	public LibraryCatalog() {
 		catalog = new HashMap<String, Book>();
+		catalog = this.getBooks("catalog.txt");
 	}
 	
 	public HashMap<String, Book> getCatalog() {
@@ -101,5 +102,85 @@ public class LibraryCatalog {
 		} catch (Exception error) {
 			error.printStackTrace();
 		}
+	}
+	
+	//addBook:- adds a book to the library
+	public boolean addBook(Book book) {
+		boolean bookAdded = false;
+		
+		// add the book to the catalog & change bookAdded to true
+		if(book.getCount() <= 0)
+			this.updateAvailability(book.getIsbn(), false);
+		
+		Book b = this.searchByISBN(book.getIsbn());
+		
+		if (b == null) {
+			// add the book to the catalog
+			catalog.put(book.getIsbn(), book);
+			bookAdded = true;
+		} else {
+			// book exists - increment the book's count and make it available
+			b.setCount(book.getCount()+1);
+			b.setAvailability(true);
+			bookAdded = true;
+		}
+		this.saveCatalog();
+		return bookAdded;
+	}
+	
+	//getBooks:- gets all the books in the library
+	public HashMap<String, Book> getBooks(String filename) {
+		try {
+			Reader reader = new Reader("src/project2/", "catalog.txt");
+			ArrayList<String> bookList = reader.getList();
+			//isbn:title,author,count,isAvailable
+			
+			for(String s : bookList) {
+				int colonIndex = s.indexOf(":");
+				String isbn = s.substring(0, colonIndex);
+				String bookInfo = s.substring(colonIndex + 1);
+				String bookData[] = bookInfo.split(",");
+				String title = bookData[0].trim();
+				String author = bookData[1].trim();
+				int count = Integer.parseInt(bookData[2].trim());
+				String isAvailableString = bookData[3].trim();
+				
+				// ternary operator
+				boolean isAvailable = isAvailableString.equals("true")  ? true : false;
+				
+				Book book = new Book(title, author, isbn, count, isAvailable);
+				this.addBook(book);
+			}
+		} catch(Exception error) {
+			error.printStackTrace();
+		}
+		return catalog;
+	}
+	
+	//checkout:- checks out a book from the library (EC)
+	// Book is NOT NULL
+	public boolean checkout(Book book) {
+		//EC: We dont have the book at all - Make sure it exists
+		
+		if (book == null) {
+			return false;
+		}
+		
+		if(book.getCount() > 0) {
+			book.setCount(book.getCount() - 1);
+			if (book.getCount() <=0 )
+				this.updateAvailability(book.getIsbn(), false);
+			
+			this.saveCatalog();
+			return true;
+		}
+		
+		return false;
+	}
+	
+	//Main method and AI to get the application working
+	public static void main(String args[]) {
+		LibraryCatalog catalog = new LibraryCatalog();
+		System.out.println(catalog.getCatalog());
 	}
 }

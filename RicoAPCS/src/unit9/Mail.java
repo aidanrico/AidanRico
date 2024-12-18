@@ -5,7 +5,6 @@ public abstract class Mail extends Object { // Mail is an object
 
 	// 9.2 - Writing constructors for subclasses
 	// Weight, postage, insurance, from_address, to_address
-	@SuppressWarnings("unused")
 	private double weight;
 	@SuppressWarnings("unused")
 	private String from_address, to_address;
