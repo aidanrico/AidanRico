@@ -25,4 +25,8 @@ public class RegularBox extends RegularMail {
 	public double calculateInsurance() {
 		return getWeight() * calculatePostage() * INS_RATE;
 	}
+	
+	public String toString() {
+		return super.toString() + "I am a Regular Box";
+	}
 }

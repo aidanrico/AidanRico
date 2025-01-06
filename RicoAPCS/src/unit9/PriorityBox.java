@@ -35,4 +35,8 @@ public class PriorityBox extends PriorityMail {
 		else
 			return this.calculateInsurance();
 	}
+	
+	public String toString() {
+		return super.toString() + "I am a Priority Box";
+	}
 }

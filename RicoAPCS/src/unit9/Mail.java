@@ -1,7 +1,10 @@
 package unit9;
 
 // 9.1 - Creating superclasses and subclasses
-public abstract class Mail extends Object { // Mail is an object
+
+//9.7 - Object super class
+
+public abstract class Mail extends Object implements Comparable<Mail>{ // Mail is an object
 
 	// 9.2 - Writing constructors for subclasses
 	// Weight, postage, insurance, from_address, to_address
@@ -33,6 +36,26 @@ public abstract class Mail extends Object { // Mail is an object
 		return this.weight;
 	}
 	
+	public String getFrom_address() {
+		return from_address;
+	}
+
+	public void setFrom_address(String from_address) {
+		this.from_address = from_address;
+	}
+
+	public String getTo_address() {
+		return to_address;
+	}
+
+	public void setTo_address(String to_address) {
+		this.to_address = to_address;
+	}
+
+	public void setWeight(double weight) {
+		this.weight = weight;
+	}
+
 	public double calculateTotal(boolean hasExtraInsurance) {
 		if (this instanceof PriorityBox) {
 			PriorityBox box = (PriorityBox)this;
@@ -43,6 +66,44 @@ public abstract class Mail extends Object { // Mail is an object
 		}
 		
 		return this.calculatePostage() + this.calculateInsurance();
+	}
+	
+	public String toString() {
+		return "Weight: " + this.getWeight()
+			+ "\n" + "To Address: " + this.getTo_address()
+			+ "\n" + "From Address: " + this.getFrom_address()
+			+ "\n" + "Postage: " + this.calculatePostage()
+			+ "\n" + "Insurance: " + this.calculateInsurance()
+			+ "\n" + "Total: " + this.calculateTotal(true)
+			+ "\n" + "I am a Mail";
+	}
+	
+	public boolean equals(Object other) {
+		Mail otherMail = (Mail)other;
+		Mail thisMail = this;
+		
+		boolean sameWeight = thisMail.getWeight() == otherMail.getWeight();
+		boolean sameType =  (thisMail instanceof RegularEnvelope 
+							&& otherMail instanceof RegularEnvelope)
+							|| (thisMail instanceof RegularBox
+									&& otherMail instanceof RegularBox)
+							|| (thisMail instanceof PriorityEnvelope 
+									&& otherMail instanceof PriorityEnvelope)
+							|| (thisMail instanceof PriorityBox 
+									&& otherMail instanceof PriorityBox);
+		
+		return sameWeight && sameType;
+	}
+	
+	public int compareTo(Mail other) {
+		double difference = this.getWeight() - other.getWeight();
+		
+		if(difference == 0.0)
+			return 0;
+		else if (difference>0)
+			return 1;
+		else
+			return -1;
 	}
 	
 }

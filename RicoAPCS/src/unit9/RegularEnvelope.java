@@ -22,4 +22,8 @@ public class RegularEnvelope extends RegularMail {
 		return getWeight() * calculatePostage() * INS_RATE;
 	}
 	
+	public String toString() {
+		return super.toString() + "I am a Regular Envelope";
+	}
+	
 }

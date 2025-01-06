@@ -25,4 +25,8 @@ public abstract class PriorityMail extends Mail { // A PriorityMail is a mail
 		return 0.0;
 	}
 	
+	public String toString() {
+		return super.toString() + "I am a Priority Mail";
+	}
+	
 }

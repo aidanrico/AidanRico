@@ -21,4 +21,8 @@ public class RegularMail extends Mail {
 	public double calculateInsurance() {
 		return 0.0;
 	}
+	
+	public String toString() {
+		return super.toString() + "I am a Regular Mail";
+	}
 }
