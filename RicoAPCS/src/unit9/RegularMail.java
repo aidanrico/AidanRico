@@ -1,6 +1,6 @@
 package unit9;
 
-public class RegularMail extends Mail {
+public abstract class RegularMail extends Mail {
 
 	// double weight, double postage, double insurance
 	// String from_address, String to_address
