@@ -7,8 +7,8 @@ public class JunkMail extends AdvertisingMail {
 	public JunkMail() {
 		super();
 		this.junkScore = 1;
-    }
-
+	}
+	
 	// Non-default constructor
 	public JunkMail(double weight, String from_address, String to_address, String adType, int junkScore) 
 	{
@@ -34,7 +34,8 @@ public class JunkMail extends AdvertisingMail {
 	
 	public static void main(String args[]) {
 		JunkMail junk = new JunkMail(3.0, "Rutgers Prep", "Jais Home", "Flyer", 5);
-		System.out.println(junk);
+		System.out.println(junk.toString());
+		System.out.println("Calculated Postage: $" + junk.calculatePostage());
 	}
 	
 }
