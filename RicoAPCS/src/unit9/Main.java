@@ -8,6 +8,7 @@ public class Main {
 	
 	//9.5 - creating references using inheritance hierarchies
 	
+	@SuppressWarnings("unused")
 	public static void main(String[] args) {
 		String from_address = "RPS, 1345 Easton Avenue, Somerset NJ 08873";
 		String to_address = "John Smith, PO Box 999, Medford MA 02155";
